@@ -1,0 +1,64 @@
+import type { Analysis, Item } from "./schema";
+import { slotsFor } from "./slotRules";
+
+export type CopyFormat = "plain" | "markdown";
+
+function confirmedBySlot(items: Item[]): Map<string, Item> {
+  const values = new Map<string, Item>();
+  for (const item of items) {
+    if (item.label === "confirmed" && !values.has(item.slot)) values.set(item.slot, item);
+  }
+  return values;
+}
+
+function legacyBrief(analysis: Analysis): string {
+  const title = analysis.projectType.replaceAll("_", " ");
+  const confirmed = analysis.items.filter((item) => item.label === "confirmed");
+  const unclear = analysis.items.filter((item) => item.label === "unclear");
+  const missing = analysis.items.filter((item) => item.label === "missing");
+  const lines = [`Project type: ${title}`, "", "Confirmed"];
+  lines.push(...(confirmed.length ? confirmed.map((item) => `• ${item.slot}: ${item.text}`) : ["• To be confirmed"]));
+  lines.push("", "Unclear");
+  lines.push(...(unclear.length ? unclear.map((item) => `• ${item.slot}: To be confirmed${item.whyUnclear ? ` (${item.whyUnclear})` : ""}`) : ["• None identified"]));
+  lines.push("", "Missing");
+  lines.push(...(missing.length ? missing.map((item) => `• ${item.slot}: To be confirmed`) : ["• None identified"]));
+  return lines.join("\n");
+}
+
+export function buildBrief(analysis: Analysis, format: CopyFormat = "plain", schemaSlotsEnabled = true): string {
+  if (!schemaSlotsEnabled) return legacyBrief(analysis);
+  const title = analysis.projectType.replaceAll("_", " ");
+  const confirmed = confirmedBySlot(analysis.items);
+  const rows = slotsFor(analysis.projectType).map((definition) => ({
+    label: definition.label,
+    value: confirmed.get(definition.slot)?.text ?? "To be confirmed",
+  }));
+  if (format === "markdown") {
+    return [`# Project brief: ${title}`, "", "## Project details", ...rows.map((row) => `- **${row.label}:** ${row.value}`)].join("\n");
+  }
+  return [`PROJECT BRIEF · ${title}`, "", "PROJECT DETAILS", ...rows.map((row) => `${row.label}: ${row.value}`)].join("\n");
+}
+
+export function buildChecklist(analysis: Analysis, format: CopyFormat = "plain", schemaSlotsEnabled = true): string {
+  if (!schemaSlotsEnabled) {
+    return analysis.items.map((item) => {
+      const checked = item.label === "confirmed";
+      const value = item.label === "missing" ? "To be confirmed" : item.text;
+      return format === "markdown"
+        ? `- [${checked ? "x" : " "}] **${item.slot}:** ${value}`
+        : `[${checked ? "x" : " "}] ${item.slot}: ${value}`;
+    }).join("\n");
+  }
+
+  const confirmed = confirmedBySlot(analysis.items);
+  const rows = slotsFor(analysis.projectType).map((definition) => {
+    const value = confirmed.get(definition.slot)?.text;
+    return { label: definition.label, value: value ?? "To be confirmed", checked: value !== undefined };
+  });
+  const title = analysis.projectType.replaceAll("_", " ");
+  if (format === "markdown") {
+    return [`# Project checklist: ${title}`, "", ...rows.map((row) => `- [${row.checked ? "x" : " "}] **${row.label}:** ${row.value}`)].join("\n");
+  }
+  return [`PROJECT CHECKLIST · ${title}`, "", ...rows.map((row) => `[${row.checked ? "x" : " "}] ${row.label}: ${row.value}`)].join("\n");
+}
+

@@ -1,0 +1,16 @@
+{
+  "projectTypes": {
+    "website": ["website", "web site", "websites", "site", "web page", "webpage", "homepage", "online store", "ecommerce"],
+    "landing_page": ["landing page", "landing-page", "sales page", "campaign page", "lead capture page"],
+    "mobile_app": ["mobile app", "mobile application", "ios app", "android app", "iphone app", "app for ios", "app for android"],
+    "brand": ["brand identity", "branding", "brand system", "brand guidelines", "logo", "visual identity"],
+    "dashboard": ["dashboard", "admin panel", "analytics panel", "reporting portal", "data dashboard"]
+  },
+  "vague": {
+    "style": ["modern", "clean", "nice", "beautiful", "sleek", "polished", "minimalist", "contemporary", "elegant", "fresh", "bold", "playful", "professional", "premium", "intuitive", "user-friendly", "warm"],
+    "effort": ["simple", "quick", "easy", "lightweight", "straightforward", "basic", "minimal", "robust", "scalable", "flexible", "seamless", "effortless", "low-maintenance", "easy-to-use"],
+    "time": ["soon", "asap", "fast", "quickly", "urgent", "immediately", "promptly", "this week", "next week", "next month", "soonish", "soon as possible", "as soon as possible", "by end of day", "expedited"],
+    "quantity": ["a few", "few", "several", "many", "lots", "some", "multiple", "handful", "couple", "numerous", "various", "more", "less", "a lot", "plenty", "1 to 3", "4 to 7", "8 or more"],
+    "quality": ["high quality", "best-in-class", "world-class", "excellent", "engaging", "accessible", "delightful", "memorable", "high-converting", "high-performing", "secure", "reliable", "enterprise-ready", "optimized", "seo-friendly", "great", "amazing", "top-notch"]
+  }
+}

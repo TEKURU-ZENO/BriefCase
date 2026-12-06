@@ -1,0 +1,8 @@
+{
+  "text": "Build a modern website quickly",
+  "reply": "Our budget is $4,000, and we need the site to launch by March 15.",
+  "goldResolved": {
+    "budget": "$4,000",
+    "deadline": "March 15"
+  }
+}

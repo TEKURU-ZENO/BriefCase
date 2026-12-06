@@ -1,0 +1,9 @@
+{
+  "text": "We want an iOS and Android app for our running club so members can see weekly routes, RSVP for runs, and share their pace goals. Keep onboarding simple. We'd like to launch this fall.",
+  "reply": "We have a $20,000 budget. The app should store run attendance in Firebase, and we own the App Store and Google Play accounts.",
+  "goldResolved": {
+    "budget": "$20,000",
+    "backend_data": "store run attendance in Firebase",
+    "store_publishing": "own the App Store and Google Play accounts"
+  }
+}

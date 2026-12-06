@@ -1,0 +1,9 @@
+{
+  "text": "Humein apne naye café ke liye ek website chahiye. Menu aur location dikhana hai, aur logon ko table book karne ka option dena hai. Design thoda warm aur modern ho. Budget abhi decide nahi hua.",
+  "reply": "Audience local families aur nearby office workers hain. Budget ₹2 lakh hai. Website ka launch 20 July ko chahiye.",
+  "goldResolved": {
+    "goal_audience": "local families",
+    "budget": "₹2 lakh",
+    "deadline": "20 July"
+  }
+}

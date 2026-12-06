@@ -1,0 +1,9 @@
+{
+  "text": "We need a landing page for our new project management tool. The goal is to get people to sign up for a free trial. Keep it straightforward and polished. We should be ready before the next product announcement.",
+  "reply": "For the first release, only a signup form and a single feature overview should be in scope. We have a $6,000 budget, and our team will provide the page copy.",
+  "goldResolved": {
+    "scope_boundaries": "only a signup form and a single feature overview",
+    "budget": "$6,000",
+    "content_owner": "our team will provide the page copy"
+  }
+}

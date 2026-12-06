@@ -1,0 +1,8 @@
+{
+  "text": "We need a landing page for our new project management tool. The goal is to get people to sign up for a free trial. Keep it straightforward and polished. We should be ready before the next product announcement.",
+  "reply": "Please launch by October 1. The signup form should send new leads to HubSpot.",
+  "goldResolved": {
+    "deadline": "October 1",
+    "forms_integrations": "HubSpot"
+  }
+}

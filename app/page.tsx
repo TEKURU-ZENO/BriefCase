@@ -1,0 +1,397 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import { ArrowDown, ArrowRight, Check, CheckCheck, ChevronDown, CircleHelp, ClipboardCheck, Copy, FileText, LoaderCircle, MessageCircle, Pencil, Sparkles } from "lucide-react";
+import type { Analysis, Item, ProposedChange } from "@/lib/schema";
+import { buildBrief, buildChecklist, type CopyFormat } from "@/lib/brief";
+import { buildQuestions, type QuestionTone } from "@/lib/questions";
+import { flagEnabled } from "@/lib/flags";
+import { slotLabel } from "@/lib/slotRules";
+import { verifyItems } from "@/lib/verify";
+
+const samples = [
+  { name: "Quick website", text: "Build a modern website quickly" },
+  { name: "Complete website brief", text: "We are opening a neighbourhood bakery in Portland and need a five-page website before our launch on June 15. The audience is local families and office workers. Please include Home, Menu, Our Story, Catering, and Contact pages, with online catering enquiry forms and links to our Instagram. We have a $7,500 budget. The visual direction should feel warm, editorial, and inspired by old European bakeries. We will supply photography and copy. The site should work well on phones and be easy for our team to update." },
+  { name: "Product landing page", text: "We need a landing page for our new project management tool. The goal is to get people to sign up for a free trial. Keep it straightforward and polished. We should be ready before the next product announcement." },
+  { name: "Hinglish request", text: "Humein apne naye café ke liye ek website chahiye. Menu aur location dikhana hai, aur logon ko table book karne ka option dena hai. Design thoda warm aur modern ho. Budget abhi decide nahi hua." },
+  { name: "Mobile app", text: "We want an iOS and Android app for our running club so members can see weekly routes, RSVP for runs, and share their pace goals. Keep onboarding simple. We'd like to launch this fall." },
+];
+
+type Tab = "brief" | "checklist" | "questions";
+const groups = [
+  { key: "confirmed", title: "Confirmed", icon: Check, mark: "✓", description: "Clearly stated in the request." },
+  { key: "unclear", title: "Unclear", icon: CircleHelp, mark: "?", description: "Needs a little more definition." },
+  { key: "missing", title: "Missing", icon: ArrowDown, mark: "—", description: "Worth confirming with your client." },
+] as const;
+
+export default function HomePage() {
+  const [text, setText] = useState("");
+  const [sampleMenu, setSampleMenu] = useState(false);
+  const [analysis, setAnalysis] = useState<Analysis | null>(null);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [mode, setMode] = useState<"limited" | "ai" | "">("");
+  const [tab, setTab] = useState<Tab>("brief");
+  const [copied, setCopied] = useState(false);
+  const [copyFormat, setCopyFormat] = useState<CopyFormat>("plain");
+  const [questionTone, setQuestionTone] = useState<QuestionTone>("friendly");
+  const [showAllQuestions, setShowAllQuestions] = useState(false);
+  const [editingItemId, setEditingItemId] = useState<string | null>(null);
+  const [replyText, setReplyText] = useState("");
+  const [replyError, setReplyError] = useState("");
+  const [replyLoading, setReplyLoading] = useState(false);
+  const [replyMode, setReplyMode] = useState<"ai" | "limited" | "">("");
+  const [replyHadChanges, setReplyHadChanges] = useState(false);
+  const [proposedChanges, setProposedChanges] = useState<ProposedChange[]>([]);
+  const [acceptedReplySources, setAcceptedReplySources] = useState<Record<string, string>>({});
+  const [selectedQuote, setSelectedQuote] = useState<{ start: number; end: number } | null>(null);
+  const quoteMarkRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    quoteMarkRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, [selectedQuote]);
+
+  const confirmedCount = analysis?.items.filter((item) => item.label === "confirmed").length ?? 0;
+  const allItems = analysis?.items ?? [];
+  const schemaSlotsEnabled = flagEnabled("SCHEMA_SLOTS");
+  const replyLoopEnabled = flagEnabled("REPLY_LOOP");
+  const brief = useMemo(() => analysis ? buildBrief(analysis, copyFormat, schemaSlotsEnabled) : "", [analysis, copyFormat, schemaSlotsEnabled]);
+  const checklist = useMemo(() => analysis ? buildChecklist(analysis, copyFormat, schemaSlotsEnabled) : "", [analysis, copyFormat, schemaSlotsEnabled]);
+  const questions = useMemo(() => buildQuestions(analysis ?? { projectType: "other", items: [] }, questionTone, schemaSlotsEnabled), [analysis, questionTone, schemaSlotsEnabled]);
+  const activeText = tab === "brief" ? brief : tab === "checklist" ? checklist : questions.map((question, index) => `${index + 1}. ${question}`).join("\n");
+
+  function loadSample(sample: string) {
+    setText(sample);
+    setAnalysis(null);
+    setSelectedQuote(null);
+    setReplyText("");
+    setReplyError("");
+    setReplyMode("");
+    setReplyHadChanges(false);
+    setProposedChanges([]);
+    setAcceptedReplySources({});
+    setSampleMenu(false);
+    setError("");
+  }
+
+  function updateItem(itemId: string, update: (item: Item) => Item) {
+    setAnalysis((current) => current ? {
+      ...current,
+      items: current.items.map((item) => item.id === itemId ? { ...update(item), editedByUser: true } : item),
+    } : current);
+  }
+
+  function updateItemQuote(itemId: string, quote: string) {
+    updateItem(itemId, (item) => ({ ...item, quote, quoteMatch: undefined, downgraded: undefined }));
+  }
+
+  function verifyEditedQuote(itemId: string) {
+    if (!flagEnabled("VERIFY")) return;
+    const sourceText = acceptedReplySources[itemId] ?? text;
+    setAnalysis((current) => current ? {
+      ...current,
+      items: current.items.map((item) => item.id === itemId
+        ? { ...verifyItems(sourceText, [item.label === "missing" ? { ...item, label: "unclear" } : item])[0], editedByUser: true }
+        : item),
+    } : current);
+  }
+
+  function updateItemLabel(itemId: string, label: Item["label"]) {
+    const current = analysis?.items.find((item) => item.id === itemId);
+    if (!current) return;
+    const sourceText = acceptedReplySources[itemId] ?? text;
+    if (label !== "missing" && (!current.quote || !sourceText.includes(current.quote))) {
+      setError("Confirmed and unclear items need an exact quote from their source. Add one while editing the item.");
+      return;
+    }
+    setError("");
+    updateItem(itemId, (item) => label === "missing"
+      ? { ...item, label, text: "To be confirmed", quote: undefined, quoteMatch: undefined, downgraded: undefined }
+      : { ...item, label, downgraded: undefined });
+  }
+
+  async function reviewReply() {
+    if (!analysis || !replyText.trim()) return;
+    setReplyError("");
+    setProposedChanges([]);
+    setReplyMode("");
+    setReplyHadChanges(false);
+    setReplyLoading(true);
+    try {
+      const response = await fetch("/api/reply", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text, items: analysis.items, reply: replyText }),
+      });
+      const data = await response.json() as { proposedChanges?: ProposedChange[]; error?: string };
+      if (!response.ok) throw new Error(data.error || "We couldn't review that reply. Please try again.");
+      setProposedChanges(data.proposedChanges ?? []);
+      setReplyHadChanges(Boolean(data.proposedChanges?.length));
+      setReplyMode(response.headers.get("x-reply-mode") === "limited" ? "limited" : "ai");
+    } catch (caught) {
+      setReplyError(caught instanceof Error ? caught.message : "Something went wrong. Please try again.");
+    } finally {
+      setReplyLoading(false);
+    }
+  }
+
+  function acceptReplyChange(change: ProposedChange) {
+    setAnalysis((current) => {
+      if (!current) return current;
+      const target = current.items.find((item) => item.id === change.itemId) ??
+        current.items.find((item) => item.slot === change.slot && (item.label === "unclear" || item.label === "missing"));
+      if (!target || (target.label !== "unclear" && target.label !== "missing")) return current;
+      return {
+        ...current,
+        items: current.items.map((item) => item.id === target.id ? {
+          ...item,
+          label: change.newLabel,
+          text: change.newText,
+          quote: change.quote,
+          quoteSource: "reply",
+          editedByUser: true,
+          quoteMatch: undefined,
+          downgraded: undefined,
+          whyUnclear: change.newLabel === "unclear" ? item.whyUnclear : undefined,
+        } : item),
+      };
+    });
+    if (change.itemId) setAcceptedReplySources((current) => ({ ...current, [change.itemId as string]: replyText }));
+    setProposedChanges((current) => current.filter((proposal) => proposal.itemId !== change.itemId));
+  }
+
+  async function handleAnalyze() {
+    setError("");
+    setAnalysis(null);
+    setReplyText("");
+    setReplyError("");
+    setProposedChanges([]);
+    setAcceptedReplySources({});
+    setReplyMode("");
+    setReplyHadChanges(false);
+    setLoading(true);
+    try {
+      const response = await fetch("/api/analyze", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }),
+      });
+      const data: Analysis | { error?: string } = await response.json();
+      if (!response.ok) throw new Error("error" in data && data.error ? data.error : "We couldn't read that request. Please try again.");
+      setAnalysis(data as Analysis);
+      setMode(response.headers.get("x-analysis-mode") === "limited" ? "limited" : "ai");
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function copyText() {
+    if (!activeText) return;
+    try {
+      await navigator.clipboard.writeText(activeText);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1600);
+    } catch {
+      setError("Copying isn't available here. You can select and copy the text instead.");
+    }
+  }
+
+  return (
+    <main className="app-shell">
+      <header className="topbar">
+        <a href="#main" className="brand" aria-label="BriefReady home">
+          <span className="brand-mark"><span /><span /><span /></span>
+          <span>brief<span className="brand-light">ready</span></span>
+        </a>
+        <div className="topbar-right"><span className="topbar-caption">A clearer start to every project</span><span className="edition-mark">STUDIO EDITION&nbsp; / &nbsp;01</span></div>
+      </header>
+
+      <section className="intro" id="main">
+        <div className="eyebrow"><span className="eyebrow-line" /> PROJECT INTAKE, REFINED</div>
+        <div className="intro-row">
+          <div><h1>Good work starts<br />with <em>good questions.</em></h1><p className="intro-copy">Bring the first conversation into focus. Find what is decided, what needs clarity, and what to ask next.</p></div>
+          <div className="intro-index"><span>YOUR WORKSPACE</span><strong>01 <i>/</i> 03</strong><span>PASTE · REVIEW · ALIGN</span></div>
+        </div>
+      </section>
+
+      <section className="workspace" aria-label="BriefReady workspace">
+        <section className="pane request-pane" aria-labelledby="request-title">
+          <div className="pane-header"><div><span className="step-number">01</span><h2 id="request-title">The request</h2></div><span className="subtle-label">CLIENT INPUT</span></div>
+          <p className="pane-intro">Start with the words you already have. Rough is perfectly fine.</p>
+          <label htmlFor="request-input" className="sr-only">Paste the client project request</label>
+          <textarea id="request-input" value={text} maxLength={6000} onChange={(event) => { setText(event.target.value); setSelectedQuote(null); }} placeholder="Paste the project request here…" aria-describedby="request-count" />
+          <div className="editor-footer"><span id="request-count">{text.length.toLocaleString()} <span>/ 6,000</span></span><span className="privacy-note"><span className="privacy-dot" /> Only used to create this brief</span></div>
+          {selectedQuote && <div className="source-highlight" aria-label="Matched phrase in the original request">
+            {selectedQuote.start > 0 && <span aria-hidden="true">…</span>}{text.slice(Math.max(0, selectedQuote.start - 52), selectedQuote.start)}<mark ref={quoteMarkRef}>{text.slice(selectedQuote.start, selectedQuote.end)}</mark>{text.slice(selectedQuote.end, Math.min(text.length, selectedQuote.end + 52))}{selectedQuote.end < text.length && <span aria-hidden="true">…</span>}
+          </div>}
+          <div className="request-actions">
+            <div className="sample-wrap">
+              <button className="sample-button" type="button" aria-expanded={sampleMenu} onClick={() => setSampleMenu((open) => !open)}>Load sample <ChevronDown size={14} strokeWidth={1.7} /></button>
+              {sampleMenu && <div className="sample-menu" role="menu">{samples.map((sample) => <button key={sample.name} role="menuitem" type="button" onClick={() => loadSample(sample.text)}>{sample.name}<ArrowRight size={13} /></button>)}</div>}
+            </div>
+            <button className="analyze-button" type="button" onClick={handleAnalyze} disabled={loading || !text.trim()}>{loading ? <><LoaderCircle size={15} className="spin" /> Reading request</> : <>Find the details <ArrowRight size={15} /></>}</button>
+          </div>
+          {error && <p className="error-message" role="alert">{error}</p>}
+          <div className="input-note"><Sparkles size={14} strokeWidth={1.7} /><span>No perfect brief required. Start wherever you are.</span></div>
+        </section>
+
+        <section className="pane findings-pane" aria-labelledby="findings-title">
+          <div className="pane-header"><div><span className="step-number">02</span><h2 id="findings-title">The details</h2></div>{analysis && <span className="type-pill">{analysis.projectType.replaceAll("_", " ")}</span>}</div>
+          {!analysis && !loading && <div className="empty-state"><div className="empty-icon"><FileText size={23} strokeWidth={1.4} /></div><h3>A little clarity, at a glance.</h3><p>Project details will find their place here, ready for a closer look.</p><div className="empty-rule" /><span>WAITING FOR YOUR REQUEST</span></div>}
+          {loading && <div className="loading-state"><LoaderCircle size={24} className="spin" /><span>Reading between the lines</span><span className="loading-small">Pulling out the details that matter.</span></div>}
+          {analysis && <>
+            {mode === "limited" && <div className="limited-banner" role="status"><Sparkles size={13} /> Limited mode · keyless rules analysis</div>}
+            <div className="finding-summary"><span>{confirmedCount} details with exact wording</span><span className="summary-divider" /><span>{allItems.length - confirmedCount} to explore</span></div>
+            <div className="groups">
+              {groups.map((group) => {
+                const entries = allItems.filter((item) => item.label === group.key);
+                return <div className="finding-group" key={group.key}>
+                  <div className="group-heading"><div className={`group-icon ${group.key}`}><group.icon size={13} strokeWidth={1.8} /></div><h3>{group.title}</h3><span className="group-count">{String(entries.length).padStart(2, "0")}</span><span className="group-description">{group.description}</span></div>
+                  {entries.length === 0 ? <p className="no-items">Nothing to flag here yet.</p> : entries.map((item) => <FindingCard
+                    key={item.id}
+                    item={item}
+                    slotTitle={slotLabel(analysis.projectType, item.slot)}
+                    canConfirm={Boolean(item.quote && (acceptedReplySources[item.id] ?? text).includes(item.quote))}
+                    canEdit={schemaSlotsEnabled}
+                    editing={editingItemId === item.id}
+                    onToggleEdit={() => { setEditingItemId(editingItemId === item.id ? null : item.id); setError(""); }}
+                    onTextChange={(value) => updateItem(item.id, (current) => ({ ...current, text: value }))}
+                    onQuoteChange={(value) => updateItemQuote(item.id, value)}
+                    onQuoteBlur={() => verifyEditedQuote(item.id)}
+                    onLabelChange={(value) => updateItemLabel(item.id, value)}
+                    onSelect={() => item.quoteMatch && setSelectedQuote(item.quoteMatch)}
+                  />)}
+                </div>;
+              })}
+            </div>
+          </>}
+        </section>
+
+        <section className="pane deliverable-pane" aria-labelledby="deliverable-title">
+          <div className="pane-header"><div><span className="step-number">03</span><h2 id="deliverable-title">The next step</h2></div><ClipboardCheck size={16} className="header-icon" strokeWidth={1.5} /></div>
+          <p className="pane-intro">A useful starting point for the conversation ahead.</p>
+          <div className="tab-list" role="tablist" aria-label="Project summary">
+            <button type="button" role="tab" aria-selected={tab === "brief"} className={tab === "brief" ? "active" : ""} onClick={() => setTab("brief")}><FileText size={14} /> Brief</button>
+            <button type="button" role="tab" aria-selected={tab === "checklist"} className={tab === "checklist" ? "active" : ""} onClick={() => setTab("checklist")}><CheckCheck size={14} /> Checklist</button>
+            <button type="button" role="tab" aria-selected={tab === "questions"} className={tab === "questions" ? "active" : ""} onClick={() => setTab("questions")}><MessageCircle size={14} /> Questions</button>
+          </div>
+          {analysis && schemaSlotsEnabled && tab !== "questions" && <label className="format-control">Copy format
+            <select value={copyFormat} onChange={(event) => setCopyFormat(event.target.value as CopyFormat)} aria-label="Copy format">
+              <option value="plain">Plain text</option><option value="markdown">Markdown</option>
+            </select>
+          </label>}
+          {analysis && schemaSlotsEnabled && tab === "questions" && <div className="question-toolbar">
+            <span>QUESTION TONE</span>
+            <div className="tone-toggle" role="group" aria-label="Question tone">
+              <button type="button" aria-pressed={questionTone === "friendly"} className={questionTone === "friendly" ? "selected" : ""} onClick={() => setQuestionTone("friendly")}>Friendly</button>
+              <button type="button" aria-pressed={questionTone === "formal"} className={questionTone === "formal" ? "selected" : ""} onClick={() => setQuestionTone("formal")}>Formal</button>
+            </div>
+          </div>}
+          <div role="tabpanel" className="deliverable-content" aria-live="polite">
+            {!analysis ? <div className="deliverable-empty"><div className="deliverable-glyph">✳</div><p>Your working brief will take shape here.</p><span>Clear enough to share. Easy enough to change.</span></div> : tab === "questions" ? <>
+              <QuestionsPanel questions={schemaSlotsEnabled && !showAllQuestions ? questions.slice(0, 7) : questions} hasMore={schemaSlotsEnabled && questions.length > 7} expanded={showAllQuestions} onToggle={() => setShowAllQuestions((open) => !open)} />
+              {replyLoopEnabled && <ReplyLoopPanel
+                replyText={replyText}
+                onReplyTextChange={(value) => { setReplyText(value); setReplyError(""); setProposedChanges([]); setReplyMode(""); setReplyHadChanges(false); }}
+                onSubmit={reviewReply}
+                loading={replyLoading}
+                error={replyError}
+                mode={replyMode}
+                replyHadChanges={replyHadChanges}
+                changes={proposedChanges}
+                items={allItems}
+                projectType={analysis.projectType}
+                onAccept={acceptReplyChange}
+                onReject={(change) => setProposedChanges((current) => current.filter((proposal) => proposal.itemId !== change.itemId))}
+              />}
+            </> : <pre className="plain-output">{activeText || "Nothing to show yet."}</pre>}
+          </div>
+          <button type="button" className="copy-button" onClick={copyText} disabled={!analysis || !activeText}>{copied ? <Check size={14} /> : <Copy size={14} />}{copied ? "Copied to clipboard" : `Copy ${tab}`}</button>
+          <div className="deliverable-footnote"><span>✳</span> A first draft to build on together.</div>
+        </section>
+      </section>
+
+      <footer className="site-footer"><span>BRIEFREADY <span className="footer-sep">·</span> MAKE ROOM FOR THE GOOD QUESTIONS</span><span>THOUGHTFUL WORK, FROM THE VERY FIRST WORD.</span></footer>
+    </main>
+  );
+}
+
+function FindingCard({ item, slotTitle, canConfirm, canEdit, editing, onToggleEdit, onTextChange, onQuoteChange, onQuoteBlur, onLabelChange, onSelect }: {
+  item: Item;
+  slotTitle: string;
+  canConfirm: boolean;
+  canEdit: boolean;
+  editing: boolean;
+  onToggleEdit: () => void;
+  onTextChange: (value: string) => void;
+  onQuoteChange: (value: string) => void;
+  onQuoteBlur: () => void;
+  onLabelChange: (value: Item["label"]) => void;
+  onSelect: () => void;
+}) {
+  const canLocate = Boolean(item.quoteMatch);
+  return <article className={`finding-card ${item.label}${item.editedByUser ? " edited" : ""}`}>
+    <div className="finding-card-title"><span className={`item-badge ${item.label}`}>{item.label === "confirmed" ? "✓  " : item.label === "unclear" ? "?  " : "—  "}{item.label}</span><span className="item-slot">{slotTitle}</span>{item.editedByUser && <span className="edited-note">Edited by you</span>}
+      {canLocate && <button type="button" className="source-link" onClick={onSelect}>View source</button>}
+      {canEdit && <button type="button" className="edit-toggle" onClick={onToggleEdit} aria-label={`${editing ? "Finish editing" : "Edit"} ${slotTitle}`}>{editing ? <Check size={13} /> : <Pencil size={12} />}{editing ? "Done" : "Edit"}</button>}
+    </div>
+    {editing ? <div className="item-editor">
+      <label>Item text<textarea value={item.text} onChange={(event) => onTextChange(event.target.value)} rows={2} /></label>
+      <label>Exact quote<input value={item.quote ?? ""} onChange={(event) => onQuoteChange(event.target.value)} onBlur={onQuoteBlur} placeholder="Copy a phrase from the request" /></label>
+      <label>Status<select value={item.label} onChange={(event) => onLabelChange(event.target.value as Item["label"])}>
+        <option value="confirmed" disabled={!canConfirm}>Confirmed</option>
+        <option value="unclear" disabled={!canConfirm}>Unclear</option>
+        <option value="missing">Missing</option>
+      </select></label>
+    </div> : <p>{item.label === "missing" ? "To be confirmed" : item.text}</p>}
+    {!editing && item.quote && <blockquote><span>“</span>{item.quote}<span>”</span>{item.quoteMatch?.kind === "near" && <small> Approximate match</small>}</blockquote>}
+    {item.whyItMatters && item.label === "missing" && <p className="why-unclear">{item.whyItMatters}</p>}
+    {item.whyUnclear && <p className="why-unclear">{item.whyUnclear}</p>}
+    {item.downgraded && <span className="downgraded-note">Downgraded: source phrase could not be found</span>}
+    {item.question && <p className="inline-question"><MessageCircle size={12} /> {item.question}</p>}
+  </article>;
+}
+
+function QuestionsPanel({ questions, hasMore, expanded, onToggle }: { questions: string[]; hasMore: boolean; expanded: boolean; onToggle: () => void }) {
+  if (!questions.length) return <div className="question-empty">Everything has a starting point.<br />No open questions to surface yet.</div>;
+  return <div className="questions-list">{questions.map((question, index) => <div className="question-row" key={`${index}-${question}`}><span>{String(index + 1).padStart(2, "0")}</span><p>{question}</p></div>)}{hasMore && <button type="button" className="show-all-questions" onClick={onToggle}>{expanded ? "Show fewer" : "Show all"}</button>}</div>;
+}
+
+function ReplyLoopPanel({ replyText, onReplyTextChange, onSubmit, loading, error, mode, replyHadChanges, changes, items, projectType, onAccept, onReject }: {
+  replyText: string;
+  onReplyTextChange: (value: string) => void;
+  onSubmit: () => void;
+  loading: boolean;
+  error: string;
+  mode: "ai" | "limited" | "";
+  replyHadChanges: boolean;
+  changes: ProposedChange[];
+  items: Item[];
+  projectType: Analysis["projectType"];
+  onAccept: (change: ProposedChange) => void;
+  onReject: (change: ProposedChange) => void;
+}) {
+  return <section className="reply-panel" aria-labelledby="reply-panel-title">
+    <div className="reply-panel-heading"><span className="eyebrow-line" /><h3 id="reply-panel-title">Paste client reply</h3></div>
+    <label className="sr-only" htmlFor="client-reply">Paste the client's reply</label>
+    <textarea id="client-reply" value={replyText} onChange={(event) => onReplyTextChange(event.target.value)} placeholder="Add the client's answer to your questions…" maxLength={6000} />
+    {error && <p className="error-message" role="alert">{error}</p>}
+    <button className="review-reply-button" type="button" disabled={loading || !replyText.trim()} onClick={onSubmit}>{loading ? <><LoaderCircle size={13} className="spin" /> Reviewing reply</> : "Suggest updates"}<ArrowRight size={13} /></button>
+    {mode === "limited" && <p className="reply-limited-note" role="status">Reply suggestions need AI and quote verification enabled.</p>}
+    {changes.length > 0 && <div className="proposal-list" aria-label="Suggested changes">
+      <div className="proposal-intro">Review each suggested change. Nothing updates until you accept it.</div>
+      {changes.map((change, index) => {
+        const current = items.find((item) => item.id === change.itemId) ?? items.find((item) => item.slot === change.slot);
+        if (!current) return null;
+        const title = slotLabel(projectType, change.slot);
+        return <article className="proposal-card" key={(change.itemId ?? change.slot) + "-" + index}>
+          <div className="proposal-slot">{title}</div>
+          <div className="proposal-diff"><p><span>BEFORE · {current.label.toUpperCase()}</span>{current.label === "missing" ? "To be confirmed" : current.text}</p><ArrowRight size={14} /><p><span>AFTER · {change.newLabel.toUpperCase()}</span>{change.newText}</p></div>
+          <blockquote>“{change.quote}”</blockquote>
+          <div className="proposal-actions"><button type="button" className="proposal-reject" onClick={() => onReject(change)}>Reject</button><button type="button" className="proposal-accept" onClick={() => onAccept(change)}><Check size={13} /> Accept</button></div>
+        </article>;
+      })}
+    </div>}
+    {mode === "ai" && !replyHadChanges && changes.length === 0 && <p className="reply-limited-note" role="status">No verified changes to review yet.</p>}
+  </section>;
+}

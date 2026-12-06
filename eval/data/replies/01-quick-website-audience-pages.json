@@ -1,0 +1,8 @@
+{
+  "text": "Build a modern website quickly",
+  "reply": "The website is for an independent accounting studio. We need five pages: Home, Services, About, Contact, and Book a Call.",
+  "goldResolved": {
+    "goal_audience": "independent accounting studio",
+    "page_count": "five pages"
+  }
+}

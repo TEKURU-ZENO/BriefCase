@@ -1,0 +1,8 @@
+{
+  "text": "We want an iOS and Android app for our running club so members can see weekly routes, RSVP for runs, and share their pace goals. Keep onboarding simple. We'd like to launch this fall.",
+  "reply": "Members will sign in with Apple or Google. Routes must be available offline during a run.",
+  "goldResolved": {
+    "login": "sign in with Apple or Google",
+    "offline": "available offline"
+  }
+}
