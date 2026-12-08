@@ -11,6 +11,7 @@ export const modelItemSchema = z.object({
 }).strict();
 
 export const itemSchema = modelItemSchema.extend({
+  label: z.enum(["confirmed", "unclear", "missing", "not_checked"]),
   quoteMatch: z.object({ start: z.number().int().nonnegative(), end: z.number().int().positive(), kind: z.enum(["exact", "near"]) }).optional(),
   downgraded: z.boolean().optional(),
   whyItMatters: z.string().optional(),

@@ -1,8 +1,8 @@
 {
   "projectTypes": {
-    "website": ["website", "web site", "websites", "site", "web page", "webpage", "homepage", "online store", "ecommerce"],
+    "website": ["website", "web site", "websites", "site", "web page", "webpage", "homepage", "online store", "ecommerce", "web", "page", "pages", "form", "forms"],
     "landing_page": ["landing page", "landing-page", "sales page", "campaign page", "lead capture page"],
-    "mobile_app": ["mobile app", "mobile application", "ios app", "android app", "iphone app", "app for ios", "app for android"],
+    "mobile_app": ["mobile app", "mobile application", "ios app", "android app", "iphone app", "app for ios", "app for android", "ios", "android"],
     "brand": ["brand identity", "branding", "brand system", "brand guidelines", "logo", "visual identity"],
     "dashboard": ["dashboard", "admin panel", "analytics panel", "reporting portal", "data dashboard"]
   },

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowDown, ArrowRight, Check, CheckCheck, ChevronDown, CircleHelp, ClipboardCheck, Copy, FileText, LoaderCircle, MessageCircle, Pencil, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowRight, Check, CheckCheck, ChevronDown, CircleDashed, CircleHelp, ClipboardCheck, Copy, FileText, LoaderCircle, MessageCircle, Pencil, Sparkles } from "lucide-react";
 import type { Analysis, Item, ProposedChange } from "@/lib/schema";
 import { buildBrief, buildChecklist, type CopyFormat } from "@/lib/brief";
 import { buildQuestions, type QuestionTone } from "@/lib/questions";
@@ -22,6 +22,7 @@ const groups = [
   { key: "confirmed", title: "Confirmed", icon: Check, mark: "✓", description: "Clearly stated in the request." },
   { key: "unclear", title: "Unclear", icon: CircleHelp, mark: "?", description: "Needs a little more definition." },
   { key: "missing", title: "Missing", icon: ArrowDown, mark: "—", description: "Worth confirming with your client." },
+  { key: "not_checked", title: "Not checked in limited mode", icon: CircleDashed, mark: "○", description: "The rules-only checker cannot assess this slot." },
 ] as const;
 
 export default function HomePage() {
@@ -331,7 +332,7 @@ function FindingCard({ item, slotTitle, canConfirm, canEdit, editing, onToggleEd
 }) {
   const canLocate = Boolean(item.quoteMatch);
   return <article className={`finding-card ${item.label}${item.editedByUser ? " edited" : ""}`}>
-    <div className="finding-card-title"><span className={`item-badge ${item.label}`}>{item.label === "confirmed" ? "✓  " : item.label === "unclear" ? "?  " : "—  "}{item.label}</span><span className="item-slot">{slotTitle}</span>{item.editedByUser && <span className="edited-note">Edited by you</span>}
+    <div className="finding-card-title"><span className={`item-badge ${item.label}`}>{item.label === "confirmed" ? "✓  Confirmed" : item.label === "unclear" ? "?  Unclear" : item.label === "missing" ? "—  Missing" : "○  Not checked in limited mode"}</span><span className="item-slot">{slotTitle}</span>{item.editedByUser && <span className="edited-note">Edited by you</span>}
       {canLocate && <button type="button" className="source-link" onClick={onSelect}>View source</button>}
       {canEdit && <button type="button" className="edit-toggle" onClick={onToggleEdit} aria-label={`${editing ? "Finish editing" : "Edit"} ${slotTitle}`}>{editing ? <Check size={13} /> : <Pencil size={12} />}{editing ? "Done" : "Edit"}</button>}
     </div>

@@ -16,12 +16,17 @@ function legacyBrief(analysis: Analysis): string {
   const confirmed = analysis.items.filter((item) => item.label === "confirmed");
   const unclear = analysis.items.filter((item) => item.label === "unclear");
   const missing = analysis.items.filter((item) => item.label === "missing");
+  const notChecked = analysis.items.filter((item) => item.label === "not_checked");
   const lines = [`Project type: ${title}`, "", "Confirmed"];
   lines.push(...(confirmed.length ? confirmed.map((item) => `• ${item.slot}: ${item.text}`) : ["• To be confirmed"]));
   lines.push("", "Unclear");
   lines.push(...(unclear.length ? unclear.map((item) => `• ${item.slot}: To be confirmed${item.whyUnclear ? ` (${item.whyUnclear})` : ""}`) : ["• None identified"]));
   lines.push("", "Missing");
   lines.push(...(missing.length ? missing.map((item) => `• ${item.slot}: To be confirmed`) : ["• None identified"]));
+  if (notChecked.length) {
+    lines.push("", "Not checked in limited mode");
+    lines.push(...notChecked.map((item) => `• ${item.slot}: Not checked in limited mode`));
+  }
   return lines.join("\n");
 }
 

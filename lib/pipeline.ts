@@ -7,6 +7,7 @@ import { completeSlotItems } from "./merge";
 import { slotsFor, slotPrompt } from "./slotRules";
 import { verifyItems, verifyRedactedItems } from "./verify";
 import { redactWithOffsets, type RedactedText } from "./redact";
+import { addNotCheckedSlots, detectRuleItems } from "./rulesDetect";
 
 export type AnalysisMode = "ai" | "limited";
 export type PipelineResult = { analysis: Analysis; mode: AnalysisMode };
@@ -44,23 +45,27 @@ function rulesOnly(text: string, flags?: FlagSelection): Analysis {
     const excerpt = words.slice(0, 24).join(" ");
     items.push({ id: "request-summary", slot: "Request summary", label: "confirmed", text: excerpt, quote: excerpt });
   }
-  const analysis = { projectType, items };
-  if (flagEnabled("SCHEMA_SLOTS", flags)) return addSlotRules(analysis, text, flags);
+  const detected = verifyItems(text, detectRuleItems(text));
+  const rulesById = new Map(detected.map((item) => [item.id, item]));
+  const analysis = { projectType, items: [...items, ...detected] };
+  if (flagEnabled("SCHEMA_SLOTS", flags)) {
+    const completed = addSlotRules(analysis, text, flags);
+    return {
+      ...completed,
+      items: completed.items.map((item) => rulesById.has(item.id)
+        ? { ...item, quote: rulesById.get(item.id)?.quote, quoteMatch: rulesById.get(item.id)?.quoteMatch }
+        : item),
+    };
+  }
 
-  const definitions = slotsFor(projectType);
-  const withMissing = {
-    ...analysis,
-    items: [
-      ...items,
-      ...definitions.map((definition, index) => ({
-        id: `missing-${definition.slot}-${index}`,
-        slot: definition.slot,
-        label: "missing" as const,
-        text: "To be confirmed",
-      })),
-    ],
+  const verified = verifyIfEnabled(analysis, text, flags);
+  const withRulesVerified = {
+    ...verified,
+    items: verified.items.map((item) => rulesById.has(item.id)
+      ? { ...item, quote: rulesById.get(item.id)?.quote, quoteMatch: rulesById.get(item.id)?.quoteMatch }
+      : item),
   };
-  return verifyIfEnabled(withMissing, text, flags);
+  return { ...withRulesVerified, items: addNotCheckedSlots(withRulesVerified.items, projectType) };
 }
 
 /** Shared request analysis used by both the HTTP endpoint and offline evaluation. */
