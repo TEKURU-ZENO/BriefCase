@@ -8,6 +8,7 @@ import { slotsFor, slotPrompt } from "./slotRules";
 import { verifyItems, verifyRedactedItems } from "./verify";
 import { redactWithOffsets, type RedactedText } from "./redact";
 import { addNotCheckedSlots, detectRuleItems } from "./rulesDetect";
+import { extractItems } from "./extract";
 
 export type AnalysisMode = "ai" | "limited";
 export type PipelineResult = { analysis: Analysis; mode: AnalysisMode };
@@ -45,9 +46,13 @@ function rulesOnly(text: string, flags?: FlagSelection): Analysis {
     const excerpt = words.slice(0, 24).join(" ");
     items.push({ id: "request-summary", slot: "Request summary", label: "confirmed", text: excerpt, quote: excerpt });
   }
-  const detected = verifyItems(text, detectRuleItems(text));
-  const rulesById = new Map(detected.map((item) => [item.id, item]));
-  const analysis = { projectType, items: [...items, ...detected] };
+  const extracted = verifyItems(text, extractItems(text));
+  const extractedSlots = new Set(extracted.map((item) => item.slot));
+  const detected = verifyItems(text, detectRuleItems(text)).filter((item) => !extractedSlots.has(item.slot));
+  const vague = verifyItems(text, vagueItems(text));
+  const ruleFindings = [...extracted, ...detected, ...vague];
+  const rulesById = new Map(ruleFindings.map((item) => [item.id, item]));
+  const analysis = { projectType, items: [...items, ...ruleFindings] };
   if (flagEnabled("SCHEMA_SLOTS", flags)) {
     const completed = addSlotRules(analysis, text, flags);
     return {
