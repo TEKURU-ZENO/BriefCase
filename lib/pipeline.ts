@@ -5,8 +5,8 @@ import { findVagueTerms } from "./vague";
 import { analysisSchema, type Analysis, type Item } from "./schema";
 import { completeSlotItems } from "./merge";
 import { slotsFor, slotPrompt } from "./slotRules";
-import { verifyItems } from "./verify";
-import { redact } from "./redact";
+import { verifyItems, verifyRedactedItems } from "./verify";
+import { redactWithOffsets, type RedactedText } from "./redact";
 
 export type AnalysisMode = "ai" | "limited";
 export type PipelineResult = { analysis: Analysis; mode: AnalysisMode };
@@ -23,16 +23,16 @@ function vagueItems(text: string): Item[] {
   }));
 }
 
-function addSlotRules(analysis: Analysis, text: string, flags?: FlagSelection): Analysis {
+function addSlotRules(analysis: Analysis, text: string, flags?: FlagSelection, redacted?: RedactedText): Analysis {
   const items = [...analysis.items, ...vagueItems(text)];
   const verified = flagEnabled("VERIFY", flags)
-    ? { ...analysis, items: verifyItems(text, items) }
+    ? { ...analysis, items: redacted ? verifyRedactedItems(text, redacted, items) : verifyItems(text, items) }
     : { ...analysis, items: items.map(({ quoteMatch: _match, downgraded: _downgraded, ...item }) => item) };
   return { ...verified, items: completeSlotItems(verified.items, verified.projectType, slotsFor(verified.projectType)) };
 }
 
-function verifyIfEnabled(analysis: Analysis, text: string, flags?: FlagSelection): Analysis {
-  if (flagEnabled("VERIFY", flags)) return { ...analysis, items: verifyItems(text, analysis.items) };
+function verifyIfEnabled(analysis: Analysis, text: string, flags?: FlagSelection, redacted?: RedactedText): Analysis {
+  if (flagEnabled("VERIFY", flags)) return { ...analysis, items: redacted ? verifyRedactedItems(text, redacted, analysis.items) : verifyItems(text, analysis.items) };
   return { ...analysis, items: analysis.items.map(({ quoteMatch: _match, downgraded: _downgraded, ...item }) => item) };
 }
 
@@ -73,12 +73,13 @@ export async function analyzeRequest(text: string, flags?: FlagSelection, signal
   for (let attempt = 0; attempt < 2; attempt += 1) {
     try {
       if (signal?.aborted) throw signal.reason;
-      const modelResult = analysisSchema.parse(await analyze(redact(text), schemaSlotsEnabled ? slotPrompt() : undefined, signal));
+      const redacted = redactWithOffsets(text);
+      const modelResult = analysisSchema.parse(await analyze(redacted.text, schemaSlotsEnabled ? slotPrompt() : undefined, signal));
       const projectType = schemaSlotsEnabled ? detectType(text, modelResult.projectType) : modelResult.projectType;
       const result = { ...modelResult, projectType };
       const analysis = schemaSlotsEnabled
-        ? addSlotRules(result, text, flags)
-        : verifyIfEnabled(result, text, flags);
+        ? addSlotRules(result, text, flags, redacted)
+        : verifyIfEnabled(result, text, flags, redacted);
       return { analysis, mode: "ai" };
     } catch {
       // One schema/model retry, followed by the same rules-only fallback as the API.

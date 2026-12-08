@@ -1,8 +1,8 @@
 import { analyzeReply } from "./llm";
 import { flagEnabled, type FlagSelection } from "./flags";
 import { proposedChangeSchema, type Item, type ProposedChange } from "./schema";
-import { verifyItems } from "./verify";
-import { redact } from "./redact";
+import { verifyItems, verifyRedactedItems } from "./verify";
+import { redactWithOffsets, type RedactedText } from "./redact";
 
 export type ReplyPipelineResult = { proposedChanges: ProposedChange[]; mode: "ai" | "limited" };
 
@@ -10,7 +10,7 @@ function normalizeSlot(slot: string): string {
   return slot.trim().toLowerCase().replace(/[\s_-]+/g, "_");
 }
 
-export function verifyReplyProposals(reply: string, eligible: Item[], generated: ProposedChange[]): ProposedChange[] {
+export function verifyReplyProposals(reply: string, eligible: Item[], generated: ProposedChange[], redacted?: RedactedText): ProposedChange[] {
   const output: ProposedChange[] = [];
   const seen = new Set<string>();
   const unresolved = eligible.filter((item) => item.label === "unclear" || item.label === "missing");
@@ -25,13 +25,14 @@ export function verifyReplyProposals(reply: string, eligible: Item[], generated:
       : candidates.length === 1 ? candidates[0] : undefined;
     if (!target || seen.has(target.id)) continue;
 
-    const verified = verifyItems(reply, [{
+    const proposalItem = {
       id: target.id,
       slot: target.slot,
       label: proposal.newLabel,
       text: proposal.newText,
       quote: proposal.quote,
-    }])[0];
+    } as Item;
+    const verified = (redacted ? verifyRedactedItems(reply, redacted, [proposalItem]) : verifyItems(reply, [proposalItem]))[0];
     if (!verified.quoteMatch || !verified.quote) continue;
 
     seen.add(target.id);
@@ -50,6 +51,8 @@ export async function proposeReplyChanges(text: string, items: Item[], reply: st
   const eligible = items.filter((item) => item.label === "unclear" || item.label === "missing");
   if (!eligible.length) return { proposedChanges: [], mode: "ai" };
 
-  const generated = await analyzeReply(redact(text), eligible, redact(reply), signal);
-  return { proposedChanges: verifyReplyProposals(reply, eligible, generated), mode: "ai" };
+  const redactedRequest = redactWithOffsets(text);
+  const redactedReply = redactWithOffsets(reply);
+  const generated = await analyzeReply(redactedRequest.text, eligible, redactedReply.text, signal);
+  return { proposedChanges: verifyReplyProposals(reply, eligible, generated, redactedReply), mode: "ai" };
 }

@@ -1,4 +1,5 @@
 import type { Item } from "./schema";
+import type { RedactedText } from "./redact";
 
 export type QuoteMatch = { start: number; end: number; kind: "exact" | "near" };
 export type VerifiedItem = Item & { quoteMatch?: QuoteMatch; downgraded?: boolean };
@@ -122,6 +123,22 @@ export function verifyItems(requestText: string, items: Item[]): VerifiedItem[] 
       return { ...withoutQuote, label: "unclear", whyUnclear: "Source phrase not found in the request", downgraded: true };
     }
     return { ...withoutQuote, whyUnclear: item.whyUnclear || "Source phrase not found in the request" };
+  });
+}
+
+/** Verify model output against its redacted view, then restore source quotes and offsets. */
+export function verifyRedactedItems(originalText: string, redacted: RedactedText, items: Item[]): VerifiedItem[] {
+  return items.map((item) => {
+    if (item.label === "missing") return verifyItems(originalText, [item])[0];
+    const maskedResult = verifyItems(redacted.text, [item])[0];
+    const match = maskedResult.quoteMatch;
+    if (!match || match.start >= redacted.starts.length || match.end < 1) {
+      return verifyItems(originalText, [item])[0];
+    }
+    const start = redacted.starts[match.start];
+    const end = redacted.ends[match.end - 1];
+    if (start === undefined || end === undefined || end <= start) return verifyItems(originalText, [item])[0];
+    return verifyItems(originalText, [{ ...maskedResult, quote: originalText.slice(start, end) }])[0];
   });
 }
 
