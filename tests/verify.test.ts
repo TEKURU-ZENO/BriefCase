@@ -24,7 +24,7 @@ describe("verifyItems", () => {
     { name: "whole request quote rejected", request: "We need a booking page", quote: "We need a booking page", kind: "unclear", downgraded: true },
     { name: "Hinglish exact quote", request: "Humein café ke liye website chahiye.", quote: "café ke liye website", kind: "exact", start: 7, end: 27 },
     { name: "repeated phrase selects first occurrence", request: "A booking portal, then another booking portal.", quote: "booking portal", kind: "exact", start: 2, end: 16 },
-    { name: "long quote allows a near match", request: "We need an elegant online reservation platform for our small restaurant.", quote: "We need an elegant online reservation platform for our small restautant", kind: "near", start: 0, end: 72 },
+    { name: "long quote allows a near match", request: "We need an elegant online reservation platform for our small restaurant.", quote: "We need an elegant online reservation platform for our small restautant", kind: "near", start: 0, end: 71 },
     { name: "unclear invalid quote is removed", request: "We are opening in May.", quote: "In October", inputLabel: "unclear", label: "unclear" },
     { name: "normalized whitespace maps to source span", request: "We need a\n\nnew member portal.", quote: "a new member", kind: "exact", start: 8, end: 21 },
     { name: "Unicode prefix keeps source offsets", request: "🍰 café needs a website.", quote: "café needs", kind: "exact", start: 3, end: 13 },

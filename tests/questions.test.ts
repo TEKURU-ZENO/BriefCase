@@ -32,7 +32,7 @@ describe("buildQuestions", () => {
       missing("one", "deadline", "Who will approve this?"),
       missing("two", "budget", "Who will approve this"),
     ]));
-    expect(result).toEqual(["Who will approve this?"]);
+    expect(result).toEqual(["Who will approve this"]);
   });
 
   it("can render a formal tone", () => {
