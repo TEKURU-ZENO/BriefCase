@@ -16,7 +16,7 @@ function getModel() {
 
 const system = `Extract only what the client request explicitly states. Do not infer, assume, or invent pages, dates, budgets, features, audience, or technology. Every confirmed or unclear item must include an exact quote copied character for character from the request. Missing items must have no quote. Use unclear when wording is vague and explain why. Use a concise slot name for each requirement. Return only the requested schema.`;
 
-export async function analyze(text: string, slotContext?: string): Promise<Analysis> {
+export async function analyze(text: string, slotContext?: string, signal?: AbortSignal): Promise<Analysis> {
   const { object } = await generateObject({
     model: getModel(),
     schema: modelAnalysisSchema,
@@ -25,11 +25,12 @@ export async function analyze(text: string, slotContext?: string): Promise<Analy
       : system,
     prompt: `Client request:\n${text}`,
     temperature: 0,
+    abortSignal: signal,
   });
   return analysisSchema.parse(object);
 }
 
-export async function analyzeReply(text: string, items: Item[], reply: string): Promise<ProposedChange[]> {
+export async function analyzeReply(text: string, items: Item[], reply: string, signal?: AbortSignal): Promise<ProposedChange[]> {
   const proposalSchema = z.object({ proposedChanges: z.array(proposedChangeSchema) }).strict();
   const { object } = await generateObject({
     model: getModel(),
@@ -37,6 +38,7 @@ export async function analyzeReply(text: string, items: Item[], reply: string): 
     system: `Review the client's reply against the unresolved project items. Return proposedChanges only for items currently labelled unclear or missing. Use the supplied itemId and slot, and include only the fields in the requested schema. A confirmed or unclear proposal needs an exact quote copied character for character from the client reply. Never infer a value that the reply does not state. Return no change for an item the reply does not resolve.`,
     prompt: JSON.stringify({ request: text, existingItems: items, clientReply: reply }),
     temperature: 0,
+    abortSignal: signal,
   });
   return proposalSchema.parse(object).proposedChanges;
 }

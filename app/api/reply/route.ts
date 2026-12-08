@@ -1,8 +1,11 @@
 import { NextResponse } from "next/server";
 import { itemSchema } from "@/lib/schema";
 import { proposeReplyChanges } from "@/lib/replyPipeline";
+import { checkRateLimit, clientKey } from "@/lib/rateLimit";
 
 export async function POST(request: Request) {
+  const limit = checkRateLimit(`reply:${clientKey(request)}`);
+  if (!limit.allowed) return NextResponse.json({ error: "Please wait a moment before trying again." }, { status: 429, headers: { "retry-after": String(limit.retryAfterSeconds) } });
   let body: unknown;
   try { body = await request.json(); } catch {
     return NextResponse.json({ error: "Please send the project reply as text." }, { status: 400 });
@@ -21,10 +24,15 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Please keep the request and reply under 6,000 characters each." }, { status: 413 });
   }
 
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(new Error("Reply review timed out")), 20_000);
   try {
-    const result = await proposeReplyChanges(text, parsedItems.data, reply);
+    const result = await proposeReplyChanges(text, parsedItems.data, reply, undefined, controller.signal);
     return NextResponse.json({ proposedChanges: result.proposedChanges }, { headers: { "x-reply-mode": result.mode } });
   } catch {
+    if (controller.signal.aborted) return NextResponse.json({ error: "Reviewing that reply took too long. Please try again." }, { status: 504 });
     return NextResponse.json({ proposedChanges: [] }, { headers: { "x-reply-mode": "limited" } });
+  } finally {
+    clearTimeout(timer);
   }
 }

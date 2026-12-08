@@ -64,7 +64,7 @@ function rulesOnly(text: string, flags?: FlagSelection): Analysis {
 }
 
 /** Shared request analysis used by both the HTTP endpoint and offline evaluation. */
-export async function analyzeRequest(text: string, flags?: FlagSelection): Promise<PipelineResult> {
+export async function analyzeRequest(text: string, flags?: FlagSelection, signal?: AbortSignal): Promise<PipelineResult> {
   const schemaSlotsEnabled = flagEnabled("SCHEMA_SLOTS", flags);
   if (!process.env.OPENAI_API_KEY && !process.env.GOOGLE_GENERATIVE_AI_API_KEY) {
     return { analysis: rulesOnly(text, flags), mode: "limited" };
@@ -72,7 +72,8 @@ export async function analyzeRequest(text: string, flags?: FlagSelection): Promi
 
   for (let attempt = 0; attempt < 2; attempt += 1) {
     try {
-      const modelResult = analysisSchema.parse(await analyze(redact(text), schemaSlotsEnabled ? slotPrompt() : undefined));
+      if (signal?.aborted) throw signal.reason;
+      const modelResult = analysisSchema.parse(await analyze(redact(text), schemaSlotsEnabled ? slotPrompt() : undefined, signal));
       const projectType = schemaSlotsEnabled ? detectType(text, modelResult.projectType) : modelResult.projectType;
       const result = { ...modelResult, projectType };
       const analysis = schemaSlotsEnabled
@@ -81,6 +82,7 @@ export async function analyzeRequest(text: string, flags?: FlagSelection): Promi
       return { analysis, mode: "ai" };
     } catch {
       // One schema/model retry, followed by the same rules-only fallback as the API.
+      if (signal?.aborted) throw signal.reason;
     }
   }
 
