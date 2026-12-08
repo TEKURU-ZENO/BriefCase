@@ -9,7 +9,8 @@ function getModel() {
     return createOpenAI({ apiKey: process.env.OPENAI_API_KEY })("gpt-4o-mini");
   }
   if (process.env.GOOGLE_GENERATIVE_AI_API_KEY) {
-    return createGoogleGenerativeAI({ apiKey: process.env.GOOGLE_GENERATIVE_AI_API_KEY })("gemini-2.0-flash");
+    const model = process.env.GOOGLE_GENERATIVE_AI_MODEL || "gemini-3.8-flash";
+    return createGoogleGenerativeAI({ apiKey: process.env.GOOGLE_GENERATIVE_AI_API_KEY })(model);
   }
   throw new Error("Add an OpenAI or Google Generative AI API key to enable analysis.");
 }
