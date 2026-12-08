@@ -15,6 +15,19 @@ The original plan was to scaffold the app, then develop quote verification, sche
 
 The evaluation set is still too small for a credible quality comparison, and no provider backed run has been recorded. Do not treat rules only results as evidence of the model path. Before/after table: pending labelled public requests and an authorized model provider key.
 
+### Flag comparison (rules only, limited mode)
+
+These 2026-12-08 runs used all 25 labelled cases. No `OPENAI_API_KEY`, `GOOGLE_GENERATIVE_AI_API_KEY`, or `.env.local` was available, so **every request ran in limited mode**. The table records the off/on comparison for the local fallback only; it does not measure model performance. Reply resolution is 0% because proposals require the model provider.
+
+| Split | Flags | Ungrounded | Missing recall | False missing | Vague recall | Reply resolved |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Dev (15) | Off | 0.00% | 97.64% | 26.29% | 0.00% | 0.00% |
+| Dev (15) | On | 0.00% | 92.91% | 24.42% | 100.00% | 0.00% |
+| Holdout (10) | Off | 0.00% | 92.31% | 24.49% | 0.00% | 0.00% |
+| Holdout (10) | On | 0.00% | 91.21% | 22.54% | 100.00% | 0.00% |
+
+Machine-readable runs: [dev, flags off](eval/results/2026-12-08-none-dev.json), [dev, flags on](eval/results/2026-12-08-all-dev.json), [holdout, flags off](eval/results/2026-12-08-none-holdout.json), and [holdout, flags on](eval/results/2026-12-08-all-holdout.json). Source links and paraphrase notes are in [eval/SOURCES.md](eval/SOURCES.md).
+
 ## Run locally
 
 1. Install dependencies with `npm install`.

@@ -1,0 +1,282 @@
+{
+  "date": "2026-12-08",
+  "flags": "none",
+  "split": "dev",
+  "cases": 15,
+  "totals": {
+    "confirmed": 15,
+    "ungrounded": 0,
+    "missingGold": 127,
+    "missingFound": 124,
+    "predictedMissing": 232,
+    "falseMissing": 61,
+    "vagueGold": 12,
+    "vagueFlagged": 0
+  },
+  "rates": {
+    "ungroundedRate": 0,
+    "missingRecall": 0.9763779527559056,
+    "falseMissingRate": 0.2629310344827586,
+    "vagueRecall": 0,
+    "resolvedRate": 0
+  },
+  "results": [
+    {
+      "id": "public-product-site",
+      "confirmed": 1,
+      "ungrounded": 0,
+      "missingGold": 8,
+      "missingFound": 6,
+      "predictedMissing": 10,
+      "falseMissing": 3,
+      "vagueGold": 3,
+      "vagueFlagged": 0,
+      "mode": "limited"
+    },
+    {
+      "id": "public-portfolio-copy",
+      "confirmed": 1,
+      "ungrounded": 0,
+      "missingGold": 9,
+      "missingFound": 9,
+      "predictedMissing": 16,
+      "falseMissing": 4,
+      "vagueGold": 0,
+      "vagueFlagged": 0,
+      "mode": "limited"
+    },
+    {
+      "id": "public-design-to-live",
+      "confirmed": 1,
+      "ungrounded": 0,
+      "missingGold": 9,
+      "missingFound": 9,
+      "predictedMissing": 16,
+      "falseMissing": 3,
+      "vagueGold": 2,
+      "vagueFlagged": 0,
+      "mode": "limited"
+    },
+    {
+      "id": "public-four-page-wordpress",
+      "confirmed": 1,
+      "ungrounded": 0,
+      "missingGold": 7,
+      "missingFound": 7,
+      "predictedMissing": 16,
+      "falseMissing": 5,
+      "vagueGold": 0,
+      "vagueFlagged": 0,
+      "mode": "limited"
+    },
+    {
+      "id": "public-landing-page",
+      "confirmed": 1,
+      "ungrounded": 0,
+      "missingGold": 7,
+      "missingFound": 6,
+      "predictedMissing": 14,
+      "falseMissing": 4,
+      "vagueGold": 1,
+      "vagueFlagged": 0,
+      "mode": "limited"
+    },
+    {
+      "id": "public-website-developer",
+      "confirmed": 1,
+      "ungrounded": 0,
+      "missingGold": 9,
+      "missingFound": 9,
+      "predictedMissing": 16,
+      "falseMissing": 5,
+      "vagueGold": 0,
+      "vagueFlagged": 0,
+      "mode": "limited"
+    },
+    {
+      "id": "public-static-business-site",
+      "confirmed": 1,
+      "ungrounded": 0,
+      "missingGold": 10,
+      "missingFound": 10,
+      "predictedMissing": 16,
+      "falseMissing": 2,
+      "vagueGold": 0,
+      "vagueFlagged": 0,
+      "mode": "limited"
+    },
+    {
+      "id": "public-charity-site",
+      "confirmed": 1,
+      "ungrounded": 0,
+      "missingGold": 11,
+      "missingFound": 11,
+      "predictedMissing": 16,
+      "falseMissing": 1,
+      "vagueGold": 0,
+      "vagueFlagged": 0,
+      "mode": "limited"
+    },
+    {
+      "id": "public-calculator-alert",
+      "confirmed": 1,
+      "ungrounded": 0,
+      "missingGold": 10,
+      "missingFound": 10,
+      "predictedMissing": 16,
+      "falseMissing": 3,
+      "vagueGold": 2,
+      "vagueFlagged": 0,
+      "mode": "limited"
+    },
+    {
+      "id": "public-two-sites",
+      "confirmed": 1,
+      "ungrounded": 0,
+      "missingGold": 9,
+      "missingFound": 9,
+      "predictedMissing": 16,
+      "falseMissing": 4,
+      "vagueGold": 1,
+      "vagueFlagged": 0,
+      "mode": "limited"
+    },
+    {
+      "id": "public-single-site-build",
+      "confirmed": 1,
+      "ungrounded": 0,
+      "missingGold": 7,
+      "missingFound": 7,
+      "predictedMissing": 16,
+      "falseMissing": 5,
+      "vagueGold": 1,
+      "vagueFlagged": 0,
+      "mode": "limited"
+    },
+    {
+      "id": "public-prototype-site",
+      "confirmed": 1,
+      "ungrounded": 0,
+      "missingGold": 9,
+      "missingFound": 9,
+      "predictedMissing": 16,
+      "falseMissing": 3,
+      "vagueGold": 1,
+      "vagueFlagged": 0,
+      "mode": "limited"
+    },
+    {
+      "id": "public-real-estate-site",
+      "confirmed": 1,
+      "ungrounded": 0,
+      "missingGold": 8,
+      "missingFound": 8,
+      "predictedMissing": 16,
+      "falseMissing": 4,
+      "vagueGold": 1,
+      "vagueFlagged": 0,
+      "mode": "limited"
+    },
+    {
+      "id": "public-elementor-edits",
+      "confirmed": 1,
+      "ungrounded": 0,
+      "missingGold": 8,
+      "missingFound": 8,
+      "predictedMissing": 16,
+      "falseMissing": 7,
+      "vagueGold": 0,
+      "vagueFlagged": 0,
+      "mode": "limited"
+    },
+    {
+      "id": "public-five-to-ten-pages",
+      "confirmed": 1,
+      "ungrounded": 0,
+      "missingGold": 6,
+      "missingFound": 6,
+      "predictedMissing": 16,
+      "falseMissing": 8,
+      "vagueGold": 0,
+      "vagueFlagged": 0,
+      "mode": "limited"
+    }
+  ],
+  "replyEvaluation": {
+    "results": [
+      {
+        "id": "01-quick-website-audience-pages",
+        "goldSlots": 2,
+        "resolved": 0,
+        "resolvedRate": 0,
+        "mode": "limited"
+      },
+      {
+        "id": "02-quick-website-budget-date",
+        "goldSlots": 2,
+        "resolved": 0,
+        "resolvedRate": 0,
+        "mode": "limited"
+      },
+      {
+        "id": "03-bakery-approval-revisions",
+        "goldSlots": 2,
+        "resolved": 0,
+        "resolvedRate": 0,
+        "mode": "limited"
+      },
+      {
+        "id": "04-bakery-hosting-seo",
+        "goldSlots": 2,
+        "resolved": 0,
+        "resolvedRate": 0,
+        "mode": "limited"
+      },
+      {
+        "id": "05-landing-scope-budget",
+        "goldSlots": 3,
+        "resolved": 0,
+        "resolvedRate": 0,
+        "mode": "limited"
+      },
+      {
+        "id": "06-landing-date-integration",
+        "goldSlots": 2,
+        "resolved": 0,
+        "resolvedRate": 0,
+        "mode": "limited"
+      },
+      {
+        "id": "07-hinglish-audience-budget-date",
+        "goldSlots": 3,
+        "resolved": 0,
+        "resolvedRate": 0,
+        "mode": "limited"
+      },
+      {
+        "id": "08-hinglish-pages-form-content",
+        "goldSlots": 3,
+        "resolved": 0,
+        "resolvedRate": 0,
+        "mode": "limited"
+      },
+      {
+        "id": "09-mobile-login-offline",
+        "goldSlots": 2,
+        "resolved": 0,
+        "resolvedRate": 0,
+        "mode": "limited"
+      },
+      {
+        "id": "10-mobile-budget-backend-publishing",
+        "goldSlots": 3,
+        "resolved": 0,
+        "resolvedRate": 0,
+        "mode": "limited"
+      }
+    ],
+    "resolved": 0,
+    "goldSlots": 24,
+    "resolvedRate": 0
+  }
+}

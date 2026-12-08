@@ -1,0 +1,222 @@
+{
+  "date": "2026-12-08",
+  "flags": "all",
+  "split": "holdout",
+  "cases": 10,
+  "totals": {
+    "confirmed": 0,
+    "ungrounded": 0,
+    "missingGold": 91,
+    "missingFound": 83,
+    "predictedMissing": 142,
+    "falseMissing": 32,
+    "vagueGold": 5,
+    "vagueFlagged": 5
+  },
+  "rates": {
+    "ungroundedRate": 0,
+    "missingRecall": 0.9120879120879121,
+    "falseMissingRate": 0.22535211267605634,
+    "vagueRecall": 1,
+    "resolvedRate": 0
+  },
+  "results": [
+    {
+      "id": "public-seven-page-agency-site",
+      "confirmed": 0,
+      "ungrounded": 0,
+      "missingGold": 8,
+      "missingFound": 7,
+      "predictedMissing": 15,
+      "falseMissing": 4,
+      "vagueGold": 1,
+      "vagueFlagged": 1,
+      "mode": "limited"
+    },
+    {
+      "id": "public-redesign-quick",
+      "confirmed": 0,
+      "ungrounded": 0,
+      "missingGold": 9,
+      "missingFound": 9,
+      "predictedMissing": 14,
+      "falseMissing": 1,
+      "vagueGold": 3,
+      "vagueFlagged": 3,
+      "mode": "limited"
+    },
+    {
+      "id": "public-metals-site",
+      "confirmed": 0,
+      "ungrounded": 0,
+      "missingGold": 10,
+      "missingFound": 10,
+      "predictedMissing": 16,
+      "falseMissing": 3,
+      "vagueGold": 0,
+      "vagueFlagged": 0,
+      "mode": "limited"
+    },
+    {
+      "id": "public-mobile-learning",
+      "confirmed": 0,
+      "ungrounded": 0,
+      "missingGold": 8,
+      "missingFound": 8,
+      "predictedMissing": 15,
+      "falseMissing": 7,
+      "vagueGold": 0,
+      "vagueFlagged": 0,
+      "mode": "limited"
+    },
+    {
+      "id": "public-addiction-support-app",
+      "confirmed": 0,
+      "ungrounded": 0,
+      "missingGold": 11,
+      "missingFound": 8,
+      "predictedMissing": 8,
+      "falseMissing": 0,
+      "vagueGold": 1,
+      "vagueFlagged": 1,
+      "mode": "limited"
+    },
+    {
+      "id": "public-mobile-addiction-app",
+      "confirmed": 0,
+      "ungrounded": 0,
+      "missingGold": 11,
+      "missingFound": 7,
+      "predictedMissing": 10,
+      "falseMissing": 3,
+      "vagueGold": 0,
+      "vagueFlagged": 0,
+      "mode": "limited"
+    },
+    {
+      "id": "public-two-project-sites",
+      "confirmed": 0,
+      "ungrounded": 0,
+      "missingGold": 8,
+      "missingFound": 8,
+      "predictedMissing": 16,
+      "falseMissing": 4,
+      "vagueGold": 0,
+      "vagueFlagged": 0,
+      "mode": "limited"
+    },
+    {
+      "id": "public-vague-website-request",
+      "confirmed": 0,
+      "ungrounded": 0,
+      "missingGold": 9,
+      "missingFound": 9,
+      "predictedMissing": 16,
+      "falseMissing": 1,
+      "vagueGold": 0,
+      "vagueFlagged": 0,
+      "mode": "limited"
+    },
+    {
+      "id": "public-website-partnership",
+      "confirmed": 0,
+      "ungrounded": 0,
+      "missingGold": 7,
+      "missingFound": 7,
+      "predictedMissing": 16,
+      "falseMissing": 3,
+      "vagueGold": 0,
+      "vagueFlagged": 0,
+      "mode": "limited"
+    },
+    {
+      "id": "public-job-listing-site",
+      "confirmed": 0,
+      "ungrounded": 0,
+      "missingGold": 10,
+      "missingFound": 10,
+      "predictedMissing": 16,
+      "falseMissing": 6,
+      "vagueGold": 0,
+      "vagueFlagged": 0,
+      "mode": "limited"
+    }
+  ],
+  "replyEvaluation": {
+    "results": [
+      {
+        "id": "01-quick-website-audience-pages",
+        "goldSlots": 2,
+        "resolved": 0,
+        "resolvedRate": 0,
+        "mode": "limited"
+      },
+      {
+        "id": "02-quick-website-budget-date",
+        "goldSlots": 2,
+        "resolved": 0,
+        "resolvedRate": 0,
+        "mode": "limited"
+      },
+      {
+        "id": "03-bakery-approval-revisions",
+        "goldSlots": 2,
+        "resolved": 0,
+        "resolvedRate": 0,
+        "mode": "limited"
+      },
+      {
+        "id": "04-bakery-hosting-seo",
+        "goldSlots": 2,
+        "resolved": 0,
+        "resolvedRate": 0,
+        "mode": "limited"
+      },
+      {
+        "id": "05-landing-scope-budget",
+        "goldSlots": 3,
+        "resolved": 0,
+        "resolvedRate": 0,
+        "mode": "limited"
+      },
+      {
+        "id": "06-landing-date-integration",
+        "goldSlots": 2,
+        "resolved": 0,
+        "resolvedRate": 0,
+        "mode": "limited"
+      },
+      {
+        "id": "07-hinglish-audience-budget-date",
+        "goldSlots": 3,
+        "resolved": 0,
+        "resolvedRate": 0,
+        "mode": "limited"
+      },
+      {
+        "id": "08-hinglish-pages-form-content",
+        "goldSlots": 3,
+        "resolved": 0,
+        "resolvedRate": 0,
+        "mode": "limited"
+      },
+      {
+        "id": "09-mobile-login-offline",
+        "goldSlots": 2,
+        "resolved": 0,
+        "resolvedRate": 0,
+        "mode": "limited"
+      },
+      {
+        "id": "10-mobile-budget-backend-publishing",
+        "goldSlots": 3,
+        "resolved": 0,
+        "resolvedRate": 0,
+        "mode": "limited"
+      }
+    ],
+    "resolved": 0,
+    "goldSlots": 24,
+    "resolvedRate": 0
+  }
+}
