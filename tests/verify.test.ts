@@ -13,7 +13,7 @@ describe("verifyItems", () => {
     { name: "NFKC compatibility characters", request: "The Ｗｅｂｓｉｔｅ launches soon.", quote: "website", kind: "exact", start: 4, end: 11 },
     { name: "curly double quotes", request: "The client said “mobile app” today.", quote: 'said "mobile app"', kind: "exact", start: 11, end: 28 },
     { name: "curly apostrophes", request: "We’ll use the café’s existing logo.", quote: "We'll use the café's", kind: "exact", start: 0, end: 20 },
-    { name: "extra quote spaces", request: "We need a member portal this year.", quote: "need   a\nmember portal", kind: "exact", start: 3, end: 25 },
+    { name: "extra quote spaces", request: "We need a member portal this year.", quote: "need   a\nmember portal", kind: "exact", start: 3, end: 23 },
     { name: "dash normalization", request: "An iOS–Android app for runners.", quote: "iOS-Android app", kind: "exact", start: 3, end: 18 },
     { name: "dropped comma uses near match", request: "Pages: Home, About, Contact.", quote: "Home About", kind: "near", start: 7, end: 18 },
     { name: "unclear valid quote also receives a match", request: "The scope is perhaps a member portal.", quote: "perhaps a member portal", inputLabel: "unclear", label: "unclear", kind: "exact", start: 13, end: 36 },
@@ -30,7 +30,8 @@ describe("verifyItems", () => {
     { name: "Unicode prefix keeps source offsets", request: "🍰 café needs a website.", quote: "café needs", kind: "exact", start: 3, end: 13 },
   ])("$name", ({ request, quote, inputLabel, label, kind, start, end, downgraded }) => {
     const result = verifyItems(request, [item(quote, (inputLabel as Item["label"]) ?? "confirmed")])[0];
-    expect(result.label).toBe(label ?? inputLabel ?? "confirmed");
+    // Invalid quotes from confirmed model output are downgraded by the verifier.
+    expect(result.label).toBe(downgraded ? "unclear" : label ?? inputLabel ?? "confirmed");
     if (label === "missing") {
       expect(result.label).toBe("missing");
       expect(result.quote).toBeUndefined();
