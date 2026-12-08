@@ -36,7 +36,7 @@ describe("buildQuestions", () => {
   });
 
   it("can render a formal tone", () => {
-    expect(buildQuestions(analysis([missing("b", "budget")]), "formal")[0]).toBe("Could you please let us know what budget range should we work within?");
+    expect(buildQuestions(analysis([missing("b", "budget")]), "formal")[0]).toBe("Could you please share your budget range?");
   });
 
   it("keeps all questions available for the UI Show all control", () => {
