@@ -1,0 +1,25 @@
+{
+  "text": "I run a small web design business for local shops such as cafes, salons, and service businesses. I need developers to build five to ten page websites from supplied designs, make them responsive, and set up basic SEO. Delivery should take less than four days. Pay is $25 per hour, around $800 per website.",
+  "id": "public-five-to-ten-pages",
+  "gold": {
+    "vagueTerms": [],
+    "confirmedSlots": [
+      "deliverables",
+      "goal_audience",
+      "page_count",
+      "assets_brand",
+      "responsive_support",
+      "seo",
+      "deadline",
+      "budget"
+    ],
+    "missingSlots": [
+      "scope_boundaries",
+      "content_owner",
+      "hosting_domain",
+      "approval_signoff",
+      "revisions",
+      "definition_of_done"
+    ]
+  }
+}

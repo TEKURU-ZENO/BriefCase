@@ -1,0 +1,26 @@
+{
+  "text": "I need a website, branding, and a logo to sell my new music and photography product. I want something minimal, clean, and easy to use. I already have a basic logo concept. My budget cannot exceed $350.",
+  "id": "public-product-site",
+  "gold": {
+    "vagueTerms": [
+      "minimal",
+      "clean",
+      "easy"
+    ],
+    "confirmedSlots": [
+      "deliverables",
+      "budget",
+      "assets_brand"
+    ],
+    "missingSlots": [
+      "goal_audience",
+      "deadline",
+      "page_count",
+      "content_owner",
+      "hosting_domain",
+      "approval_signoff",
+      "revisions",
+      "definition_of_done"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "text": "We need a Flutter app to help with gambling addiction first, with other addictions added later. I will code parts of it and provide guidance. The budget is fixed and the first release should be nothing fancy.",
+  "id": "public-mobile-addiction-app",
+  "gold": {
+    "vagueTerms": [],
+    "confirmedSlots": [
+      "deliverables",
+      "platforms",
+      "scope_boundaries",
+      "budget"
+    ],
+    "missingSlots": [
+      "goal_audience",
+      "deadline",
+      "content_owner",
+      "assets_brand",
+      "approval_signoff",
+      "revisions",
+      "definition_of_done",
+      "login",
+      "backend_data",
+      "store_publishing",
+      "offline"
+    ]
+  }
+}

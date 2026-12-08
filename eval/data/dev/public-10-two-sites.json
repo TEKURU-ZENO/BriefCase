@@ -1,0 +1,26 @@
+{
+  "text": "I need two websites: one is a clean utility calculator that predicts profits from user inputs, and the other sells services across multiple pages. The second site needs online payments, live chat with image sharing, account creation, and terms acceptance. My total budget for both is $300.",
+  "id": "public-two-sites",
+  "gold": {
+    "vagueTerms": [
+      "clean"
+    ],
+    "confirmedSlots": [
+      "deliverables",
+      "scope_boundaries",
+      "forms_integrations",
+      "budget"
+    ],
+    "missingSlots": [
+      "goal_audience",
+      "page_count",
+      "deadline",
+      "content_owner",
+      "assets_brand",
+      "hosting_domain",
+      "approval_signoff",
+      "revisions",
+      "definition_of_done"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "text": "We want an iOS and Android app with a login portal for video courses and learning tasks. Learners earn levels that we can see in a database, submit proof of completing tasks, and get manually advanced to new courses or coaching. Our budget is about $3,000 and can be negotiated.",
+  "id": "public-mobile-learning",
+  "gold": {
+    "vagueTerms": [],
+    "confirmedSlots": [
+      "deliverables",
+      "platforms",
+      "login",
+      "goal_audience",
+      "backend_data",
+      "budget",
+      "scope_boundaries"
+    ],
+    "missingSlots": [
+      "deadline",
+      "content_owner",
+      "assets_brand",
+      "approval_signoff",
+      "revisions",
+      "definition_of_done",
+      "store_publishing",
+      "offline"
+    ]
+  }
+}

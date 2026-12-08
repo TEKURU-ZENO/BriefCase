@@ -1,0 +1,21 @@
+{
+  "text": "I am looking for a skilled web developer for a website project. I will share the project details privately. The budget is open for discussion.",
+  "id": "public-vague-website-request",
+  "gold": {
+    "vagueTerms": [],
+    "confirmedSlots": [
+      "deliverables"
+    ],
+    "missingSlots": [
+      "goal_audience",
+      "page_count",
+      "deadline",
+      "scope_boundaries",
+      "content_owner",
+      "hosting_domain",
+      "approval_signoff",
+      "revisions",
+      "definition_of_done"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "text": "I need edits to a WordPress Elementor website. The design assets, content, and images are ready. Please add pages, update menu navigation, and create contact forms by tomorrow morning. Budget is $350 for someone available over the next eight to twelve hours.",
+  "id": "public-elementor-edits",
+  "gold": {
+    "vagueTerms": [],
+    "confirmedSlots": [
+      "deliverables",
+      "content_owner",
+      "assets_brand",
+      "forms_integrations",
+      "deadline",
+      "budget",
+      "scope_boundaries"
+    ],
+    "missingSlots": [
+      "goal_audience",
+      "page_count",
+      "hosting_domain",
+      "approval_signoff",
+      "revisions",
+      "definition_of_done",
+      "seo",
+      "responsive_support"
+    ]
+  }
+}

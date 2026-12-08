@@ -1,0 +1,23 @@
+{
+  "text": "I need someone to design a single-page website in the style of a reference site. I can pay $120, and I will pay after the work is done.",
+  "id": "public-two-project-sites",
+  "gold": {
+    "vagueTerms": [],
+    "confirmedSlots": [
+      "deliverables",
+      "page_count",
+      "assets_brand",
+      "budget"
+    ],
+    "missingSlots": [
+      "goal_audience",
+      "deadline",
+      "scope_boundaries",
+      "content_owner",
+      "hosting_domain",
+      "approval_signoff",
+      "revisions",
+      "definition_of_done"
+    ]
+  }
+}

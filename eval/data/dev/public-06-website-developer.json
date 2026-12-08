@@ -1,0 +1,25 @@
+{
+  "text": "I need a developer to make a website for a small business. I have a template already and need help finding hosting and setting it up. I want to track visits and clicks, and the site should look good on mobile and desktop. I can pay up to $1,000.",
+  "id": "public-website-developer",
+  "gold": {
+    "vagueTerms": [],
+    "confirmedSlots": [
+      "deliverables",
+      "hosting_domain",
+      "forms_integrations",
+      "responsive_support",
+      "budget"
+    ],
+    "missingSlots": [
+      "goal_audience",
+      "page_count",
+      "deadline",
+      "content_owner",
+      "assets_brand",
+      "approval_signoff",
+      "revisions",
+      "definition_of_done",
+      "seo"
+    ]
+  }
+}

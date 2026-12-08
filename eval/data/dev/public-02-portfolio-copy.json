@@ -1,0 +1,24 @@
+{
+  "text": "I need a web designer with copywriting skills for a website. I would like responsive pages that are SEO minded, and ideally the designer can write baseline copy.",
+  "id": "public-portfolio-copy",
+  "gold": {
+    "vagueTerms": [],
+    "confirmedSlots": [
+      "deliverables",
+      "responsive_support",
+      "seo",
+      "content_owner"
+    ],
+    "missingSlots": [
+      "goal_audience",
+      "page_count",
+      "deadline",
+      "budget",
+      "scope_boundaries",
+      "hosting_domain",
+      "approval_signoff",
+      "revisions",
+      "definition_of_done"
+    ]
+  }
+}

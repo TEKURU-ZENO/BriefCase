@@ -1,0 +1,28 @@
+{
+  "text": "I am building a not-for-profit Flutter app to support people with addictions, starting with gambling. Firebase is expected. The scope is straightforward and the budget is fixed, with more features planned later.",
+  "id": "public-addiction-support-app",
+  "gold": {
+    "vagueTerms": [
+      "straightforward"
+    ],
+    "confirmedSlots": [
+      "deliverables",
+      "platforms",
+      "backend_data",
+      "scope_boundaries"
+    ],
+    "missingSlots": [
+      "goal_audience",
+      "deadline",
+      "budget",
+      "content_owner",
+      "assets_brand",
+      "approval_signoff",
+      "revisions",
+      "definition_of_done",
+      "login",
+      "store_publishing",
+      "offline"
+    ]
+  }
+}

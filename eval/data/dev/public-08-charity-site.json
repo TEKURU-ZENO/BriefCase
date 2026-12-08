@@ -1,0 +1,23 @@
+{
+  "text": "I am working on a charity and need a website.",
+  "id": "public-charity-site",
+  "gold": {
+    "vagueTerms": [],
+    "confirmedSlots": [
+      "deliverables"
+    ],
+    "missingSlots": [
+      "goal_audience",
+      "page_count",
+      "deadline",
+      "budget",
+      "scope_boundaries",
+      "content_owner",
+      "assets_brand",
+      "hosting_domain",
+      "approval_signoff",
+      "revisions",
+      "definition_of_done"
+    ]
+  }
+}

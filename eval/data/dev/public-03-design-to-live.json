@@ -1,0 +1,26 @@
+{
+  "text": "I have website designs ready and need someone to build the site from them, make size adjustments, add simple animations, and possibly add one or two sections such as an FAQ. I need the work done quickly.",
+  "id": "public-design-to-live",
+  "gold": {
+    "vagueTerms": [
+      "simple",
+      "quickly"
+    ],
+    "confirmedSlots": [
+      "deliverables",
+      "assets_brand",
+      "scope_boundaries"
+    ],
+    "missingSlots": [
+      "goal_audience",
+      "page_count",
+      "deadline",
+      "budget",
+      "content_owner",
+      "hosting_domain",
+      "approval_signoff",
+      "revisions",
+      "definition_of_done"
+    ]
+  }
+}

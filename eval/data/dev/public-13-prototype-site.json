@@ -1,0 +1,25 @@
+{
+  "text": "I want help getting a simple proof of concept website running for a personal project. The full details and scope can be discussed privately. The maximum budget is £800, depending on skill and availability.",
+  "id": "public-prototype-site",
+  "gold": {
+    "vagueTerms": [
+      "simple"
+    ],
+    "confirmedSlots": [
+      "deliverables",
+      "scope_boundaries",
+      "budget"
+    ],
+    "missingSlots": [
+      "goal_audience",
+      "page_count",
+      "deadline",
+      "content_owner",
+      "assets_brand",
+      "hosting_domain",
+      "approval_signoff",
+      "revisions",
+      "definition_of_done"
+    ]
+  }
+}

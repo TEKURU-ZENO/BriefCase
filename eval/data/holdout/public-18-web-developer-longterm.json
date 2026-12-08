@@ -1,0 +1,24 @@
+{
+  "text": "We have two website design projects for a metals company. I can write the site content, and I need someone to redesign the website and improve its SEO.",
+  "id": "public-metals-site",
+  "gold": {
+    "vagueTerms": [],
+    "confirmedSlots": [
+      "deliverables",
+      "content_owner",
+      "seo"
+    ],
+    "missingSlots": [
+      "goal_audience",
+      "page_count",
+      "deadline",
+      "budget",
+      "scope_boundaries",
+      "assets_brand",
+      "hosting_domain",
+      "approval_signoff",
+      "revisions",
+      "definition_of_done"
+    ]
+  }
+}

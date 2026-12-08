@@ -1,0 +1,25 @@
+{
+  "text": "We need a bilingual English and Spanish website for our real estate development in Costa Rica, aimed at Americans and higher income Costa Ricans. We hope to add content over time and may do related work later. Our budget is $500 to $1,000 and is flexible.",
+  "id": "public-real-estate-site",
+  "gold": {
+    "vagueTerms": [
+      "flexible"
+    ],
+    "confirmedSlots": [
+      "deliverables",
+      "goal_audience",
+      "content_owner",
+      "budget"
+    ],
+    "missingSlots": [
+      "page_count",
+      "deadline",
+      "scope_boundaries",
+      "assets_brand",
+      "hosting_domain",
+      "approval_signoff",
+      "revisions",
+      "definition_of_done"
+    ]
+  }
+}

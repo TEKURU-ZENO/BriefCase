@@ -1,0 +1,23 @@
+{
+  "text": "Please build a four page WordPress website. This is front end work only; another person will handle the back end. There should be no forms or databases, and it needs to be ready in under ten days. The budget is $350.",
+  "id": "public-four-page-wordpress",
+  "gold": {
+    "vagueTerms": [],
+    "confirmedSlots": [
+      "deliverables",
+      "page_count",
+      "deadline",
+      "budget",
+      "scope_boundaries"
+    ],
+    "missingSlots": [
+      "goal_audience",
+      "content_owner",
+      "assets_brand",
+      "hosting_domain",
+      "approval_signoff",
+      "revisions",
+      "definition_of_done"
+    ]
+  }
+}

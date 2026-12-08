@@ -1,0 +1,27 @@
+{
+  "text": "I need a website where people can submit CVs and job applications. I need to manage job listings, receive notifications, and later connect the site to an ATS. The site should work on mobile, allow me to edit listings, and include spam protection, SEO, search filters, and CV storage.",
+  "id": "public-job-listing-site",
+  "gold": {
+    "vagueTerms": [],
+    "confirmedSlots": [
+      "deliverables",
+      "forms_integrations",
+      "responsive_support",
+      "cms_editing",
+      "seo",
+      "scope_boundaries"
+    ],
+    "missingSlots": [
+      "goal_audience",
+      "page_count",
+      "deadline",
+      "budget",
+      "content_owner",
+      "assets_brand",
+      "hosting_domain",
+      "approval_signoff",
+      "revisions",
+      "definition_of_done"
+    ]
+  }
+}

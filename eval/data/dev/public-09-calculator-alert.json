@@ -1,0 +1,27 @@
+{
+  "text": "I need a crypto related website calculator. Visitors enter some values and it predicts a date and time, then emails them an alert when that time arrives. I want it done as soon as possible and can pay $100, with a possible bonus for fast delivery.",
+  "id": "public-calculator-alert",
+  "gold": {
+    "vagueTerms": [
+      "as soon as possible",
+      "fast"
+    ],
+    "confirmedSlots": [
+      "deliverables",
+      "forms_integrations",
+      "budget"
+    ],
+    "missingSlots": [
+      "goal_audience",
+      "page_count",
+      "deadline",
+      "scope_boundaries",
+      "content_owner",
+      "assets_brand",
+      "hosting_domain",
+      "approval_signoff",
+      "revisions",
+      "definition_of_done"
+    ]
+  }
+}

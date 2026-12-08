@@ -1,0 +1,25 @@
+{
+  "text": "I am hiring someone for one website build. The wireframes, copy, visuals, brand elements, and build instructions are ready. I prefer a modern stack but will consider suggestions, and I do not want WordPress. Budget is $3,000, and the estimated timeline is four to six weeks, negotiable.",
+  "id": "public-single-site-build",
+  "gold": {
+    "vagueTerms": [
+      "modern"
+    ],
+    "confirmedSlots": [
+      "deliverables",
+      "assets_brand",
+      "content_owner",
+      "budget",
+      "deadline"
+    ],
+    "missingSlots": [
+      "goal_audience",
+      "page_count",
+      "scope_boundaries",
+      "hosting_domain",
+      "approval_signoff",
+      "revisions",
+      "definition_of_done"
+    ]
+  }
+}

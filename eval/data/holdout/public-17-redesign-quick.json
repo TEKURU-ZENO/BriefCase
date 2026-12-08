@@ -1,0 +1,27 @@
+{
+  "text": "I need a skilled person to adjust an existing website and improve its visual design. We already have designs and a recording showing the style we want. Later we want an online learning platform with accounts, courses, progress tracking, and admin controls. We need it to feel clean, simple, premium, and polished for users.",
+  "id": "public-redesign-quick",
+  "gold": {
+    "vagueTerms": [
+      "premium",
+      "polished",
+      "clean"
+    ],
+    "confirmedSlots": [
+      "deliverables",
+      "assets_brand",
+      "scope_boundaries"
+    ],
+    "missingSlots": [
+      "goal_audience",
+      "page_count",
+      "deadline",
+      "budget",
+      "content_owner",
+      "hosting_domain",
+      "approval_signoff",
+      "revisions",
+      "definition_of_done"
+    ]
+  }
+}

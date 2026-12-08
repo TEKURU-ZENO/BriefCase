@@ -1,0 +1,24 @@
+{
+  "text": "I need a landing page built with HTML, CSS, and some JavaScript. It is not complex and does not need forms or a database. Please finish within seven days. My budget is $100, with up to $120 for early, high quality delivery.",
+  "id": "public-landing-page",
+  "gold": {
+    "vagueTerms": [
+      "high quality"
+    ],
+    "confirmedSlots": [
+      "deliverables",
+      "deadline",
+      "budget",
+      "scope_boundaries"
+    ],
+    "missingSlots": [
+      "goal_audience",
+      "content_owner",
+      "assets_brand",
+      "hosting_domain",
+      "approval_signoff",
+      "revisions",
+      "definition_of_done"
+    ]
+  }
+}

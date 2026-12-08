@@ -1,0 +1,23 @@
+{
+  "text": "I need a full, professional seven-page website for a web design agency. The budget cannot exceed AUD $300 and should include revisions and the price of an extra page. It may become ongoing work.",
+  "id": "public-seven-page-agency-site",
+  "gold": {
+    "vagueTerms": ["professional"],
+    "confirmedSlots": [
+      "deliverables",
+      "page_count",
+      "budget",
+      "revisions"
+    ],
+    "missingSlots": [
+      "goal_audience",
+      "deadline",
+      "scope_boundaries",
+      "content_owner",
+      "assets_brand",
+      "hosting_domain",
+      "approval_signoff",
+      "definition_of_done"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "text": "I am looking for an SEO expert to launch a website with me. The budget is $100 for starting the site and domain, followed by a revenue share.",
+  "id": "public-website-partnership",
+  "gold": {
+    "vagueTerms": [],
+    "confirmedSlots": [
+      "deliverables",
+      "budget",
+      "hosting_domain"
+    ],
+    "missingSlots": [
+      "goal_audience",
+      "deadline",
+      "scope_boundaries",
+      "content_owner",
+      "approval_signoff",
+      "revisions",
+      "definition_of_done"
+    ]
+  }
+}
