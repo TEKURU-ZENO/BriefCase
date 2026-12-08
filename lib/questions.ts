@@ -4,8 +4,15 @@ import { slotDefinition } from "./slotRules";
 export type QuestionTone = "friendly" | "formal";
 
 function formalize(question: string): string {
-  if (/^(would you please clarify|could you please clarify):/i.test(question)) return question;
-  return `Would you please clarify: ${question}`;
+  const trimmed = question.trim().replace(/[?!.]+$/, "");
+  const lowerFirst = (value: string) => value.length ? value[0].toLowerCase() + value.slice(1) : value;
+  if (/^what\b/i.test(trimmed)) return `Could you please let us know ${lowerFirst(trimmed)}?`;
+  if (/^who\b/i.test(trimmed)) return `Could you please let us know ${lowerFirst(trimmed.slice(4))}?`;
+  if (/^how\b/i.test(trimmed)) return `Could you please share ${lowerFirst(trimmed.slice(4))}?`;
+  if (/^(do|does|did|is|are|was|were|will|would|can|could|has|have)\b/i.test(trimmed)) {
+    return `Could you please confirm whether ${lowerFirst(trimmed)}?`;
+  }
+  return `Could you please share a little more about ${lowerFirst(trimmed)}?`;
 }
 
 function questionFor(analysis: Analysis, item: Analysis["items"][number], schemaSlotsEnabled: boolean): string {
