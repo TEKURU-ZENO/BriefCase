@@ -13,7 +13,7 @@ The initial repository history is one scaffold commit (`f434972`, “Scaffold Br
 
 The original plan was to scaffold the app, then develop quote verification, schema based missing slot checks, and a reply loop behind feature flags. The delivered app includes those three improvements, a rules only fallback, request redaction, a three pane interface, inline editing, and an evaluation runner. See [ARCHITECTURE.md](ARCHITECTURE.md) for the current flow and [CHANGELOG.md](CHANGELOG.md) for later work.
 
-The evaluation set is still too small for a credible quality comparison, and no provider backed run has been recorded. Do not treat rules only results as evidence of the model path. Before/after table: pending labelled public requests and an authorized model provider key.
+The source-linked evaluation set contains 25 paraphrased public requests. It is an initial pilot, still small for strong quality claims, and no provider-backed run has been recorded. Do not treat rules-only results as evidence of the model path. A provider-backed before/after comparison is pending an available model provider key.
 
 ### Flag comparison (rules only, limited mode)
 
