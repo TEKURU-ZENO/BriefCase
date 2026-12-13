@@ -42,6 +42,19 @@ Before this improvement the reply loop produced nothing without a provider key (
 
 Runs: [r3-before holdout](eval/results/r3-before-holdout.json), [r3-after holdout](eval/results/r3-after-holdout.json), and the matching `-dev` files. The 10 reply pairs and 12 scope cases are a small pilot; the matchers are general keyword rules, not fixture-specific, but the set is too small for a strong quality claim. Reply proposals and scope flags stay pending until accepted in the Questions panel.
 
+### Round 3 · Improvement 2 — accuracy on more requests
+
+The extractors were widened to catch stated-but-missed fields (word-number and bounded deadlines such as "within seven days", "X is ready" content and asset ownership, "front end only" / "no forms" scope boundaries, "responsive" / "on mobile and desktop", bare "SEO", analytics and email integrations, and hosting). An explicit audience/goal and scope-cue extractor was added. Items are still deduplicated by slot, every unclear item carries a `whyUnclear` reason, and the eval now prints vague recall as `N/A` for requests with no gold vague terms. The corpus grew from 25 to 50 cases (see [SOURCES.md](eval/SOURCES.md) for the 25 synthetic additions).
+
+Tuning used `dev` only. The honest held-back measure is the **original 10 real holdout cases** (not the easier synthetic ones):
+
+| Held-back measure | Before (`r3-before`) | After (`r3-after`) | Target |
+| --- | ---: | ---: | ---: |
+| False Missing, 10 real holdout | 13.01% | **8.70%** | ≤ 10% |
+| Missing recall, 10 real holdout | 89.01% | 87.91% | ≥ 90% |
+
+False Missing met the target and improved on reserved cases. Missing recall dipped slightly (one broader extractor now confirms a field that one gold case left open) and is just under target; it is reported honestly rather than tuned against the held-back set. For reference, the full 20-case holdout (real + synthetic) scores 4.88% false Missing and 93.92% recall, but that number is lifted by the authored cases and is not the headline.
+
 ## Run locally
 
 1. Install dependencies with `npm install`.

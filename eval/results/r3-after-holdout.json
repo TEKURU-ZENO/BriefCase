@@ -2,32 +2,32 @@
   "date": "2026-12-13",
   "flags": "all",
   "split": "holdout",
-  "cases": 10,
+  "cases": 20,
   "totals": {
-    "confirmed": 15,
+    "confirmed": 73,
     "ungrounded": 0,
-    "missingGold": 91,
-    "missingFound": 81,
-    "predictedMissing": 123,
-    "falseMissing": 16,
-    "vagueGold": 5,
-    "vagueFlagged": 5
+    "missingGold": 181,
+    "missingFound": 170,
+    "predictedMissing": 205,
+    "falseMissing": 10,
+    "vagueGold": 16,
+    "vagueFlagged": 16
   },
   "rates": {
     "ungroundedRate": 0,
-    "missingRecall": 0.8901098901098901,
-    "falseMissingRate": 0.13008130081300814,
+    "missingRecall": 0.9392265193370166,
+    "falseMissingRate": 0.04878048780487805,
     "vagueRecall": 1,
-    "resolvedRate": 1
+    "resolvedRate": 0.9583333333333334
   },
   "results": [
     {
       "id": "public-seven-page-agency-site",
-      "confirmed": 2,
+      "confirmed": 4,
       "ungrounded": 0,
       "missingGold": 8,
-      "missingFound": 6,
-      "predictedMissing": 11,
+      "missingFound": 5,
+      "predictedMissing": 10,
       "falseMissing": 1,
       "vagueGold": 1,
       "vagueFlagged": 1,
@@ -35,7 +35,7 @@
     },
     {
       "id": "public-redesign-quick",
-      "confirmed": 1,
+      "confirmed": 2,
       "ungrounded": 0,
       "missingGold": 9,
       "missingFound": 9,
@@ -47,12 +47,12 @@
     },
     {
       "id": "public-metals-site",
-      "confirmed": 1,
+      "confirmed": 2,
       "ungrounded": 0,
       "missingGold": 10,
       "missingFound": 10,
-      "predictedMissing": 15,
-      "falseMissing": 2,
+      "predictedMissing": 14,
+      "falseMissing": 1,
       "vagueGold": 0,
       "vagueFlagged": 0,
       "mode": "limited"
@@ -71,7 +71,7 @@
     },
     {
       "id": "public-addiction-support-app",
-      "confirmed": 1,
+      "confirmed": 2,
       "ungrounded": 0,
       "missingGold": 11,
       "missingFound": 7,
@@ -83,12 +83,12 @@
     },
     {
       "id": "public-mobile-addiction-app",
-      "confirmed": 1,
+      "confirmed": 2,
       "ungrounded": 0,
       "missingGold": 11,
       "missingFound": 7,
-      "predictedMissing": 8,
-      "falseMissing": 1,
+      "predictedMissing": 7,
+      "falseMissing": 0,
       "vagueGold": 0,
       "vagueFlagged": 0,
       "mode": "limited"
@@ -119,26 +119,146 @@
     },
     {
       "id": "public-website-partnership",
-      "confirmed": 2,
+      "confirmed": 4,
       "ungrounded": 0,
       "missingGold": 7,
       "missingFound": 7,
-      "predictedMissing": 14,
-      "falseMissing": 1,
+      "predictedMissing": 12,
+      "falseMissing": 0,
       "vagueGold": 0,
       "vagueFlagged": 0,
       "mode": "limited"
     },
     {
       "id": "public-job-listing-site",
-      "confirmed": 1,
+      "confirmed": 4,
       "ungrounded": 0,
       "missingGold": 10,
       "missingFound": 10,
-      "predictedMissing": 15,
-      "falseMissing": 5,
+      "predictedMissing": 12,
+      "falseMissing": 2,
       "vagueGold": 0,
       "vagueFlagged": 0,
+      "mode": "limited"
+    },
+    {
+      "id": "syn-blog-redesign",
+      "confirmed": 3,
+      "ungrounded": 0,
+      "missingGold": 10,
+      "missingFound": 10,
+      "predictedMissing": 10,
+      "falseMissing": 0,
+      "vagueGold": 3,
+      "vagueFlagged": 3,
+      "mode": "limited"
+    },
+    {
+      "id": "syn-clinic-booking",
+      "confirmed": 6,
+      "ungrounded": 0,
+      "missingGold": 10,
+      "missingFound": 10,
+      "predictedMissing": 10,
+      "falseMissing": 0,
+      "vagueGold": 0,
+      "vagueFlagged": 0,
+      "mode": "limited"
+    },
+    {
+      "id": "syn-consultant-brand",
+      "confirmed": 4,
+      "ungrounded": 0,
+      "missingGold": 6,
+      "missingFound": 6,
+      "predictedMissing": 6,
+      "falseMissing": 0,
+      "vagueGold": 0,
+      "vagueFlagged": 0,
+      "mode": "limited"
+    },
+    {
+      "id": "syn-crm-dashboard",
+      "confirmed": 5,
+      "ungrounded": 0,
+      "missingGold": 5,
+      "missingFound": 5,
+      "predictedMissing": 5,
+      "falseMissing": 0,
+      "vagueGold": 0,
+      "vagueFlagged": 0,
+      "mode": "limited"
+    },
+    {
+      "id": "syn-events-app",
+      "confirmed": 6,
+      "ungrounded": 0,
+      "missingGold": 9,
+      "missingFound": 9,
+      "predictedMissing": 9,
+      "falseMissing": 0,
+      "vagueGold": 0,
+      "vagueFlagged": 0,
+      "mode": "limited"
+    },
+    {
+      "id": "syn-nonprofit-site",
+      "confirmed": 7,
+      "ungrounded": 0,
+      "missingGold": 9,
+      "missingFound": 9,
+      "predictedMissing": 9,
+      "falseMissing": 0,
+      "vagueGold": 0,
+      "vagueFlagged": 0,
+      "mode": "limited"
+    },
+    {
+      "id": "syn-photographer",
+      "confirmed": 2,
+      "ungrounded": 0,
+      "missingGold": 13,
+      "missingFound": 13,
+      "predictedMissing": 13,
+      "falseMissing": 0,
+      "vagueGold": 3,
+      "vagueFlagged": 3,
+      "mode": "limited"
+    },
+    {
+      "id": "syn-recipe-app",
+      "confirmed": 6,
+      "ungrounded": 0,
+      "missingGold": 9,
+      "missingFound": 9,
+      "predictedMissing": 9,
+      "falseMissing": 0,
+      "vagueGold": 0,
+      "vagueFlagged": 0,
+      "mode": "limited"
+    },
+    {
+      "id": "syn-salon-site",
+      "confirmed": 6,
+      "ungrounded": 0,
+      "missingGold": 9,
+      "missingFound": 9,
+      "predictedMissing": 9,
+      "falseMissing": 0,
+      "vagueGold": 2,
+      "vagueFlagged": 2,
+      "mode": "limited"
+    },
+    {
+      "id": "syn-travel-landing",
+      "confirmed": 2,
+      "ungrounded": 0,
+      "missingGold": 10,
+      "missingFound": 10,
+      "predictedMissing": 10,
+      "falseMissing": 0,
+      "vagueGold": 3,
+      "vagueFlagged": 3,
       "mode": "limited"
     }
   ],
@@ -182,8 +302,8 @@
       {
         "id": "06-landing-date-integration",
         "goldSlots": 2,
-        "resolved": 2,
-        "resolvedRate": 1,
+        "resolved": 1,
+        "resolvedRate": 0.5,
         "mode": "limited"
       },
       {
@@ -215,9 +335,9 @@
         "mode": "limited"
       }
     ],
-    "resolved": 24,
+    "resolved": 23,
     "goldSlots": 24,
-    "resolvedRate": 1
+    "resolvedRate": 0.9583333333333334
   },
   "scopeEvaluation": {
     "cases": 12,

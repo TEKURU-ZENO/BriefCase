@@ -106,7 +106,7 @@ function printTable(rows: CaseMetrics[], rates: Record<string, number>) {
       formatPercent(ratio(row.ungrounded, row.confirmed)),
       formatPercent(ratio(row.missingFound, row.missingGold)),
       formatPercent(ratio(row.falseMissing, row.predictedMissing)),
-      formatPercent(ratio(row.vagueFlagged, row.vagueGold)),
+      row.vagueGold === 0 ? "N/A" : formatPercent(ratio(row.vagueFlagged, row.vagueGold)),
     ]));
   }
   console.log(line);

@@ -10,6 +10,13 @@ Round 3 · Improvement 1 — a reply and scope-change loop that works without AI
 - Added 12 `eval/data/scope` cases (8 with real changes, 4 without) and scope precision/recall to `eval/run.ts`; captured honest `r3-before` / `r3-after` results. Reply resolution on the 10 pairs: 0% → 100% with no key; scope precision/recall 100% on the 12 cases.
 - Added 12 unit tests (`tests/replyRules.test.ts`, `tests/scopeCheck.test.ts`); 64 Vitest cases pass.
 
+## 2026-12-13 · Improvement 2 — accuracy on more requests
+
+- Widened `lib/extract.ts` to confirm stated-but-missed fields: word-number and bounded deadlines, "X is ready" content/asset ownership, exclusion-style scope boundaries, responsive support, bare SEO, analytics/email integrations, and hosting. Added explicit audience/goal and scope-cue extractors.
+- Eval now prints vague recall as `N/A` when a case has no gold vague terms.
+- Grew the corpus from 25 to 50 cases (15 dev + 10 holdout synthetic, disclosed in eval/SOURCES.md); a validation pass checked every synthetic label against the rules engine.
+- False Missing on the original 10 real holdout cases: 13.01% → 8.70% (target ≤10%, met). Missing recall 89.01% → 87.91% (target ≥90%, reported honestly). Tuned on dev only; held-back cases untouched.
+
 ## 2026-12-08
 
 - Corrected verifier source offset, downgrade, and duplicate question test expectations; all 42 Vitest cases pass.

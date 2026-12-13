@@ -1,0 +1,27 @@
+{
+  "text": "Online store for a bakery. It must include checkout and payments. We have the logo and brand ready. Budget $6,000, delivery within six weeks. The site should be responsive.",
+  "id": "syn-bakery-shop",
+  "gold": {
+    "vagueTerms": [],
+    "confirmedSlots": [
+      "deliverables",
+      "scope_boundaries",
+      "forms_integrations",
+      "assets_brand",
+      "budget",
+      "deadline",
+      "responsive_support"
+    ],
+    "missingSlots": [
+      "goal_audience",
+      "content_owner",
+      "approval_signoff",
+      "revisions",
+      "definition_of_done",
+      "page_count",
+      "cms_editing",
+      "hosting_domain",
+      "seo"
+    ]
+  }
+}

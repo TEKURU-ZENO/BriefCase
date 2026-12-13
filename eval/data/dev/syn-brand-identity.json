@@ -1,0 +1,21 @@
+{
+  "text": "We need branding and a logo for our coffee roastery. The goal is to appeal to specialty coffee drinkers. We have mood boards ready. Budget is $5,000.",
+  "id": "syn-brand-identity",
+  "gold": {
+    "vagueTerms": [],
+    "confirmedSlots": [
+      "deliverables",
+      "goal_audience",
+      "assets_brand",
+      "budget"
+    ],
+    "missingSlots": [
+      "scope_boundaries",
+      "deadline",
+      "content_owner",
+      "approval_signoff",
+      "revisions",
+      "definition_of_done"
+    ]
+  }
+}

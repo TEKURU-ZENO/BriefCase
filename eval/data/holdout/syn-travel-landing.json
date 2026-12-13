@@ -1,0 +1,27 @@
+{
+  "text": "A sleek landing page for a travel startup, as soon as possible. The goal is to collect early signups. It should feel premium.",
+  "id": "syn-travel-landing",
+  "gold": {
+    "vagueTerms": [
+      "sleek",
+      "as soon as possible",
+      "premium"
+    ],
+    "confirmedSlots": [
+      "deliverables",
+      "goal_audience"
+    ],
+    "missingSlots": [
+      "scope_boundaries",
+      "budget",
+      "content_owner",
+      "approval_signoff",
+      "revisions",
+      "definition_of_done",
+      "page_count",
+      "forms_integrations",
+      "seo",
+      "responsive_support"
+    ]
+  }
+}

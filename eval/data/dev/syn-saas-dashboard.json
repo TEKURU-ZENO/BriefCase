@@ -1,0 +1,21 @@
+{
+  "text": "We need an analytics dashboard for our SaaS admins. The goal is to show signups and revenue trends. Budget is $12,000 and we would like it by June 30. We will provide the data and copy.",
+  "id": "syn-saas-dashboard",
+  "gold": {
+    "vagueTerms": [],
+    "confirmedSlots": [
+      "deliverables",
+      "goal_audience",
+      "budget",
+      "deadline",
+      "content_owner"
+    ],
+    "missingSlots": [
+      "scope_boundaries",
+      "assets_brand",
+      "approval_signoff",
+      "revisions",
+      "definition_of_done"
+    ]
+  }
+}

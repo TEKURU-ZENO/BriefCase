@@ -1,0 +1,27 @@
+{
+  "text": "We run a dental clinic and need a 5 page website. The audience is new patients nearby. Please include an online booking form. Budget is $3,500 and we want to launch by March 10. We will provide all the copy and photos.",
+  "id": "syn-dental-clinic",
+  "gold": {
+    "vagueTerms": [],
+    "confirmedSlots": [
+      "deliverables",
+      "page_count",
+      "goal_audience",
+      "forms_integrations",
+      "budget",
+      "deadline",
+      "content_owner"
+    ],
+    "missingSlots": [
+      "scope_boundaries",
+      "assets_brand",
+      "approval_signoff",
+      "revisions",
+      "definition_of_done",
+      "cms_editing",
+      "hosting_domain",
+      "seo",
+      "responsive_support"
+    ]
+  }
+}

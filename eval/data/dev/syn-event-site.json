@@ -1,0 +1,28 @@
+{
+  "text": "We need a simple one page website for a local music festival. It should look bold and modern, ready quickly. We will supply the lineup and images.",
+  "id": "syn-event-site",
+  "gold": {
+    "vagueTerms": [
+      "simple",
+      "modern",
+      "quickly"
+    ],
+    "confirmedSlots": [
+      "deliverables",
+      "page_count",
+      "content_owner"
+    ],
+    "missingSlots": [
+      "goal_audience",
+      "budget",
+      "approval_signoff",
+      "revisions",
+      "definition_of_done",
+      "cms_editing",
+      "hosting_domain",
+      "forms_integrations",
+      "seo",
+      "responsive_support"
+    ]
+  }
+}

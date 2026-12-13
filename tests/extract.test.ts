@@ -28,6 +28,18 @@ describe("limited-mode deterministic extractors", () => {
     expect(verified("Pages: Home, About, Contact").find((item) => item.slot === "page_count")).toMatchObject({ label: "confirmed", quote: "Home, About, Contact" });
   });
 
+  it("confirms an explicit audience cue but leaves an unstated audience out", () => {
+    expect(verified("The audience is local families and office workers").find((item) => item.slot === "goal_audience"))
+      .toMatchObject({ label: "confirmed", quote: "audience is local families and office workers" });
+    expect(verified("Build a modern website quickly").find((item) => item.slot === "goal_audience")).toBeUndefined();
+  });
+
+  it("confirms explicit scope cues only", () => {
+    expect(verified("The site must include a booking system").find((item) => item.slot === "scope_boundaries"))
+      .toMatchObject({ label: "confirmed", quote: "must include" });
+    expect(verified("Please build a clean website").find((item) => item.slot === "scope_boundaries")).toBeUndefined();
+  });
+
   it("confirms integrations, platforms, and content ownership phrases", () => {
     const items = verified("Add an online order form, support both, and we will provide the copy");
     expect(items.find((item) => item.slot === "forms_integrations")).toMatchObject({ label: "confirmed", quote: "online order form" });

@@ -1,0 +1,28 @@
+{
+  "text": "An ecommerce website for a fashion label, aimed at young shoppers. It must include payments and a wishlist. We have brand assets ready. Budget is $9,000, delivery by October 15. The store should be responsive and SEO friendly.",
+  "id": "syn-ecom-fashion",
+  "gold": {
+    "vagueTerms": [
+      "seo-friendly"
+    ],
+    "confirmedSlots": [
+      "deliverables",
+      "goal_audience",
+      "scope_boundaries",
+      "forms_integrations",
+      "assets_brand",
+      "budget",
+      "deadline",
+      "responsive_support",
+      "seo"
+    ],
+    "missingSlots": [
+      "content_owner",
+      "approval_signoff",
+      "revisions",
+      "page_count",
+      "cms_editing",
+      "hosting_domain"
+    ]
+  }
+}

@@ -31,3 +31,14 @@ The request texts in `data/dev/` and `data/holdout/` are concise paraphrases of 
 | `public-job-listing-site` | [Advice on hiring for a website with CV submissions and job listings](https://www.reddit.com/r/DigitalMarketing/comments/1s72kyv/) |
 
 Some posts are vague, old, or describe a project only briefly. Their paraphrases preserve that uncertainty rather than filling gaps from comments or outside assumptions. Review the source text before using any score as a product quality claim.
+
+## Synthetic cases (Round 3)
+
+Round 3 added 25 more cases (15 to `dev`, 10 to `holdout`) to widen project-type and phrasing coverage. These are **synthetic**, not paraphrases of specific public posts: they are written in the style of real freelance intake messages across clinics, shops, apps, dashboards and brand work. They are not attributed to source URLs because inventing a citation for a composed request would be dishonest. Their `id` values all begin with `syn-`.
+
+Because these cases were authored, they are easier by construction and tend to score better than the real paraphrases. **To avoid inflating the headline, accuracy is reported on the original 10 real held-back cases, not on the mixed set.** The original 10 real `holdout` cases are unchanged; no rule was ever tuned against any held-back case (real or synthetic). Synthetic labels were checked for consistency with the rules engine by a validation pass before committing.
+
+| Split | Synthetic ids |
+| --- | --- |
+| dev | `syn-dental-clinic`, `syn-yoga-landing`, `syn-fitness-app`, `syn-bakery-shop`, `syn-law-firm`, `syn-portfolio-artist`, `syn-saas-dashboard`, `syn-charity-redesign`, `syn-restaurant-site`, `syn-delivery-app`, `syn-brand-identity`, `syn-realtor-landing`, `syn-school-portal`, `syn-event-site`, `syn-ecom-fashion` |
+| holdout | `syn-clinic-booking`, `syn-travel-landing`, `syn-recipe-app`, `syn-nonprofit-site`, `syn-salon-site`, `syn-crm-dashboard`, `syn-photographer`, `syn-events-app`, `syn-consultant-brand`, `syn-blog-redesign` |

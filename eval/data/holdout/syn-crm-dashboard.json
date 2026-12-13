@@ -1,0 +1,21 @@
+{
+  "text": "An internal CRM dashboard for our sales team, aimed at account managers. The goal is to track deals and tasks. Budget is $15,000 by July 15. We will provide the data.",
+  "id": "syn-crm-dashboard",
+  "gold": {
+    "vagueTerms": [],
+    "confirmedSlots": [
+      "deliverables",
+      "goal_audience",
+      "budget",
+      "deadline",
+      "content_owner"
+    ],
+    "missingSlots": [
+      "scope_boundaries",
+      "assets_brand",
+      "approval_signoff",
+      "revisions",
+      "definition_of_done"
+    ]
+  }
+}

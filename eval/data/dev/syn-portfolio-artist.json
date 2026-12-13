@@ -1,0 +1,30 @@
+{
+  "text": "I need a simple portfolio website to show my illustration work. I have all my designs ready. Just a few pages, nothing complex.",
+  "id": "syn-portfolio-artist",
+  "gold": {
+    "vagueTerms": [
+      "simple",
+      "a few"
+    ],
+    "confirmedSlots": [
+      "deliverables",
+      "assets_brand",
+      "scope_boundaries"
+    ],
+    "missingSlots": [
+      "goal_audience",
+      "deadline",
+      "budget",
+      "content_owner",
+      "approval_signoff",
+      "revisions",
+      "definition_of_done",
+      "page_count",
+      "cms_editing",
+      "hosting_domain",
+      "forms_integrations",
+      "seo",
+      "responsive_support"
+    ]
+  }
+}

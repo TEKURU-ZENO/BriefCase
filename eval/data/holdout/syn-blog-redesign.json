@@ -1,0 +1,28 @@
+{
+  "text": "Redesign our cooking blog website to feel fresh and engaging. We need it reasonably quickly. We will provide all the content and images. It should be mobile friendly.",
+  "id": "syn-blog-redesign",
+  "gold": {
+    "vagueTerms": [
+      "fresh",
+      "engaging",
+      "quickly"
+    ],
+    "confirmedSlots": [
+      "deliverables",
+      "content_owner",
+      "responsive_support"
+    ],
+    "missingSlots": [
+      "goal_audience",
+      "scope_boundaries",
+      "budget",
+      "approval_signoff",
+      "revisions",
+      "page_count",
+      "cms_editing",
+      "hosting_domain",
+      "forms_integrations",
+      "seo"
+    ]
+  }
+}

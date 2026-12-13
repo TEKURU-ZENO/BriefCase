@@ -1,0 +1,27 @@
+{
+  "text": "A website for a physiotherapy clinic, aimed at local patients. Please include an appointment booking form. We will provide the copy and photos. Budget is $4,500 and we need it by May 20.",
+  "id": "syn-clinic-booking",
+  "gold": {
+    "vagueTerms": [],
+    "confirmedSlots": [
+      "deliverables",
+      "goal_audience",
+      "forms_integrations",
+      "content_owner",
+      "budget",
+      "deadline"
+    ],
+    "missingSlots": [
+      "scope_boundaries",
+      "assets_brand",
+      "approval_signoff",
+      "revisions",
+      "definition_of_done",
+      "page_count",
+      "cms_editing",
+      "hosting_domain",
+      "seo",
+      "responsive_support"
+    ]
+  }
+}

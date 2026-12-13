@@ -1,0 +1,27 @@
+{
+  "text": "A website for our restaurant with Home, Menu, About, and Contact pages. It must include online booking. We will provide photos and copy. Budget $4,000, needed by December 20.",
+  "id": "syn-restaurant-site",
+  "gold": {
+    "vagueTerms": [],
+    "confirmedSlots": [
+      "deliverables",
+      "page_count",
+      "scope_boundaries",
+      "forms_integrations",
+      "content_owner",
+      "budget",
+      "deadline"
+    ],
+    "missingSlots": [
+      "goal_audience",
+      "assets_brand",
+      "approval_signoff",
+      "revisions",
+      "definition_of_done",
+      "cms_editing",
+      "hosting_domain",
+      "seo",
+      "responsive_support"
+    ]
+  }
+}

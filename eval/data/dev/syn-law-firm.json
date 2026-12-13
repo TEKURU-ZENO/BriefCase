@@ -1,0 +1,28 @@
+{
+  "text": "A professional website for a small law firm, aimed at local business owners. Please include a contact form and set up basic SEO. We will supply the copy. Budget is $2,500.",
+  "id": "syn-law-firm",
+  "gold": {
+    "vagueTerms": [
+      "professional",
+      "basic"
+    ],
+    "confirmedSlots": [
+      "deliverables",
+      "goal_audience",
+      "forms_integrations",
+      "seo",
+      "content_owner",
+      "budget"
+    ],
+    "missingSlots": [
+      "deadline",
+      "approval_signoff",
+      "revisions",
+      "definition_of_done",
+      "page_count",
+      "cms_editing",
+      "hosting_domain",
+      "responsive_support"
+    ]
+  }
+}

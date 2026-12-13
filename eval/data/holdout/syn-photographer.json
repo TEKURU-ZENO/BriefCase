@@ -1,0 +1,30 @@
+{
+  "text": "A minimalist portfolio website for a wedding photographer. I have all my designs ready. Just a few pages. Needed soon.",
+  "id": "syn-photographer",
+  "gold": {
+    "vagueTerms": [
+      "minimalist",
+      "a few",
+      "soon"
+    ],
+    "confirmedSlots": [
+      "deliverables",
+      "assets_brand"
+    ],
+    "missingSlots": [
+      "goal_audience",
+      "scope_boundaries",
+      "budget",
+      "content_owner",
+      "approval_signoff",
+      "revisions",
+      "definition_of_done",
+      "page_count",
+      "cms_editing",
+      "hosting_domain",
+      "forms_integrations",
+      "seo",
+      "responsive_support"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "text": "A website for an environmental nonprofit. It must include a donation form. We will write the copy. We have the logo ready. It should be responsive. Budget $3,000.",
+  "id": "syn-nonprofit-site",
+  "gold": {
+    "vagueTerms": [],
+    "confirmedSlots": [
+      "deliverables",
+      "scope_boundaries",
+      "forms_integrations",
+      "content_owner",
+      "assets_brand",
+      "responsive_support",
+      "budget"
+    ],
+    "missingSlots": [
+      "goal_audience",
+      "deadline",
+      "approval_signoff",
+      "revisions",
+      "definition_of_done",
+      "page_count",
+      "cms_editing",
+      "hosting_domain",
+      "seo"
+    ]
+  }
+}

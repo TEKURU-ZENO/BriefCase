@@ -1,0 +1,25 @@
+{
+  "text": "A landing page for a realtor, targeting first time home buyers. Please include a lead capture form. We have the copy ready. We need it by next month.",
+  "id": "syn-realtor-landing",
+  "gold": {
+    "vagueTerms": [],
+    "confirmedSlots": [
+      "deliverables",
+      "goal_audience",
+      "forms_integrations",
+      "content_owner",
+      "deadline"
+    ],
+    "missingSlots": [
+      "scope_boundaries",
+      "budget",
+      "assets_brand",
+      "approval_signoff",
+      "revisions",
+      "definition_of_done",
+      "page_count",
+      "seo",
+      "responsive_support"
+    ]
+  }
+}

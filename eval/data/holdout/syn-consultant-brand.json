@@ -1,0 +1,21 @@
+{
+  "text": "We need branding, a logo, and a style guide for a management consultancy, aimed at enterprise clients. We have reference material ready. Budget is $8,000.",
+  "id": "syn-consultant-brand",
+  "gold": {
+    "vagueTerms": [],
+    "confirmedSlots": [
+      "deliverables",
+      "goal_audience",
+      "assets_brand",
+      "budget"
+    ],
+    "missingSlots": [
+      "scope_boundaries",
+      "deadline",
+      "content_owner",
+      "approval_signoff",
+      "revisions",
+      "definition_of_done"
+    ]
+  }
+}

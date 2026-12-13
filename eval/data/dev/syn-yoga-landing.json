@@ -1,0 +1,28 @@
+{
+  "text": "We need a modern, clean landing page for our new yoga studio, as soon as possible. It should look premium and convert visitors into trial members.",
+  "id": "syn-yoga-landing",
+  "gold": {
+    "vagueTerms": [
+      "modern",
+      "clean",
+      "as soon as possible",
+      "premium"
+    ],
+    "confirmedSlots": [
+      "deliverables"
+    ],
+    "missingSlots": [
+      "goal_audience",
+      "scope_boundaries",
+      "budget",
+      "content_owner",
+      "approval_signoff",
+      "revisions",
+      "definition_of_done",
+      "page_count",
+      "forms_integrations",
+      "seo",
+      "responsive_support"
+    ]
+  }
+}
