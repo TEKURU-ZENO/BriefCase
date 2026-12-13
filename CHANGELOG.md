@@ -25,6 +25,15 @@ Round 3 · Improvement 1 — a reply and scope-change loop that works without AI
 - Verified the layout at 375 px: no horizontal overflow, all controls within the viewport.
 - Documented the keyboard model and an honest check log in `ACCESSIBILITY.md`; a manual screen-reader pass, an axe scan (scheduled with the Playwright setup), and formal usability sessions remain open and are marked as not done.
 
+## 2026-12-13 · Reliability
+
+- Added GitHub Actions CI (`.github/workflows/ci.yml`): type check, unit tests, eval on both splits, and `next build`, plus a second job that installs Chromium and runs the Playwright e2e and axe checks. Added the CI badge to the README.
+- Added a 1,000-case property test for the verifier (`tests/verify.property.test.ts`): across random requests and quotes it holds the core rule that a confirmed item always carries a verified, in-bounds quote, that a genuine substring stays confirmed, and that a non-matching quote is never confirmed.
+- Added Playwright end-to-end and accessibility tests (`e2e/app.spec.ts`): the analyse flow, keyboard navigation, the shortcuts dialog, and an `@axe-core/playwright` scan of the initial and analysed pages.
+- Fixed every serious and critical colour-contrast failure axe found (25 muted text and badge colours darkened to clear 4.5:1 on the lightest surface); the e2e axe checks now pass with zero serious or critical violations.
+- Added `scripts/reliability.ts` and `docs/reliability-log.md`: 100 timed runs of the rules-only pipeline (p50 1.5 ms, p95 3.7 ms) and a determinism check (same request, identical output three times over, 0 mismatches).
+- Added a React error boundary (`app/error.tsx`) with a recovery action and a reminder that request text is never stored.
+
 ## 2026-12-08
 
 - Corrected verifier source offset, downgrade, and duplicate question test expectations; all 42 Vitest cases pass.

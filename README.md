@@ -1,5 +1,7 @@
 # BriefReady
 
+[![CI](https://github.com/TEKURU-ZENO/BriefCase/actions/workflows/ci.yml/badge.svg)](https://github.com/TEKURU-ZENO/BriefCase/actions/workflows/ci.yml)
+
 BriefReady turns a project request into a structured first brief, checklist, and set of client questions.
 
 ## Project links
