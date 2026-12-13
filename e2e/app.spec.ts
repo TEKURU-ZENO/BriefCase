@@ -64,6 +64,16 @@ test("the keyboard shortcuts dialog opens and closes", async ({ page }) => {
   await expect(dialog).toBeHidden();
 });
 
+test("the evidence page renders committed figures with no serious contrast issues", async ({ page }) => {
+  await page.goto("/evidence");
+  await expect(page.getByRole("heading", { name: "Evidence" })).toBeVisible();
+  await expect(page.getByText(/Reply pairs resolved/i)).toBeVisible();
+  await expect(page.locator(".ev-table").first()).toBeVisible();
+
+  const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
+  expect(serious(results), JSON.stringify(serious(results), null, 2)).toEqual([]);
+});
+
 test("shows a plain-language status banner and clears the session", async ({ page }) => {
   await page.goto("/");
   await page.fill("#request-input", SAMPLE);

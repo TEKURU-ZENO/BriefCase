@@ -42,6 +42,13 @@ Round 3 · Improvement 1 — a reply and scope-change loop that works without AI
 - Added a plain-language status banner after analysis that says how many details are set, how many need a client check, and what to do next.
 - All new surfaces pass the axe contrast checks; added an e2e test for the status banner and the clear round-trip.
 
+## 2026-12-13 · Evidence and report
+
+- Added an `/evidence` page (`app/evidence/page.tsx`) that reads the committed eval JSON and the reliability log and renders the reply, scope, accuracy and reliability figures. Before/after accuracy is compared on the 10 real holdout cases (like for like), with the full synthetic-inclusive split shown separately and labelled. Linked from the app footer.
+- Added `lib/evidence.ts` (pure aggregation and real-only filtering) with unit tests, so the page never hand-types a number.
+- Added `REPORT.md`: privacy, security, accessibility, responsible design, limitations, and a three-stage roadmap.
+- Expanded the README with the Improvement 3, Reliability and Usability sections, a scripts table, and links to the evidence page and report.
+
 ## 2026-12-08
 
 - Corrected verifier source offset, downgrade, and duplicate question test expectations; all 42 Vitest cases pass.

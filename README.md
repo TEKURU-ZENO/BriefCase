@@ -7,6 +7,8 @@ BriefReady turns a project request into a structured first brief, checklist, and
 ## Project links
 
 - Live app: [brief-case-silk.vercel.app](https://brief-case-silk.vercel.app/).
+- Evidence page: [/evidence](https://brief-case-silk.vercel.app/evidence) reads the committed eval and reliability figures live.
+- Final report: [REPORT.md](REPORT.md) (privacy, security, accessibility, responsible design, limitations, roadmap).
 - Demo video: not recorded yet.
 
 The deployment runs the rules engine with no model API key configured. The request analysis, the reply loop, and the scope-change check all run keyless with the deterministic rules engine. Adding a provider key to a self-hosted instance swaps the request analysis and reply loop onto the AI path; the quote verifier and scope check stay the same.
@@ -57,6 +59,35 @@ Tuning used `dev` only. The honest held-back measure is the **original 10 real h
 
 False Missing met the target and improved on reserved cases. Missing recall dipped slightly (one broader extractor now confirms a field that one gold case left open) and is just under target; it is reported honestly rather than tuned against the held-back set. For reference, the full 20-case holdout (real + synthetic) scores 4.88% false Missing and 93.92% recall, but that number is lifted by the authored cases and is not the headline.
 
+### Round 3 · Improvement 3 — keyboard-first accessibility
+
+The findings list is fully keyboard navigable (arrow keys between cards, `Enter` to view a source quote, `E` to edit, `Esc` to cancel), with a `?` shortcuts dialog, a polite `aria-live` region that announces each result, and focus moved to the findings heading after analysis. Every serious and critical colour-contrast failure that axe found was fixed, so the automated scan passes with zero. The keyboard pass and a 375 px responsive check are logged in [ACCESSIBILITY.md](ACCESSIBILITY.md); a manual screen-reader pass and formal usability sessions are marked as still open.
+
+### Round 3 · Reliability
+
+- GitHub Actions CI runs type check, unit tests, eval on both splits, and `next build`, plus a second job that installs Chromium and runs the Playwright end-to-end and `@axe-core/playwright` checks.
+- A 1,000-case property test (`tests/verify.property.test.ts`) holds the core rule that a confirmed item always carries a verified, in-bounds quote and that a non-matching quote is never confirmed.
+- `npm run reliability` runs the rules-only pipeline 100 times and checks determinism; the latest log (`docs/reliability-log.md`) records p50 1.5 ms, p95 3.7 ms, and identical output over three repeats.
+- A React error boundary (`app/error.tsx`) catches render errors with a recovery action.
+
+### Round 3 · Usability
+
+- "Copy as message" builds a friendly, ready-to-send client message from the confirmed details and open questions.
+- The request and its analysis persist in device-local `localStorage`, with a Clear control; nothing is sent to a server (see [PRIVACY.md](PRIVACY.md)).
+- Export the brief as Markdown, or print it to PDF with dedicated print styles.
+- A plain-language status banner after analysis says what is set, what needs a client check, and what to do next.
+
+## Scripts
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the app locally (works with or without a provider key). |
+| `npm run build` | Production build. |
+| `npm test` | Unit tests, including the 1,000-case verifier property test. |
+| `npm run e2e` | Playwright end-to-end and accessibility (axe) checks. |
+| `npm run eval -- --flags=none --split=holdout` | Evaluate a split in rules-only mode. |
+| `npm run reliability` | 100 timed rules-only runs; writes `docs/reliability-log.md`. |
+
 ## Run locally
 
 1. Install dependencies with `npm install`.
@@ -77,8 +108,10 @@ Next.js 14 App Router, TypeScript, Tailwind CSS, Vercel AI SDK, Zod, and OpenAI 
 
 ## Project notes
 
+- [Final report](REPORT.md)
 - [Contributing](CONTRIBUTIONS.md)
 - [Privacy](PRIVACY.md)
 - [Accessibility](ACCESSIBILITY.md)
+- [Reliability log](docs/reliability-log.md)
 - [User testing](docs/user-testing.md)
 - [AI disclosure](DISCLOSURE.md)

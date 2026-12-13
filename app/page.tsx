@@ -499,7 +499,7 @@ export default function HomePage() {
         </section>
       </section>
 
-      <footer className="site-footer"><span>BRIEFREADY <span className="footer-sep">·</span> MAKE ROOM FOR THE GOOD QUESTIONS</span><span>THOUGHTFUL WORK, FROM THE VERY FIRST WORD.</span></footer>
+      <footer className="site-footer"><span>BRIEFREADY <span className="footer-sep">·</span> MAKE ROOM FOR THE GOOD QUESTIONS</span><span><a href="/evidence" className="footer-link">Evidence</a> <span className="footer-sep">·</span> THOUGHTFUL WORK, FROM THE VERY FIRST WORD.</span></footer>
 
       {analysis && <div className="print-sheet">
         <h1>Project brief</h1>
