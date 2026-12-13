@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildBrief, buildChecklist } from "../lib/brief";
+import { buildBrief, buildChecklist, buildClientMessage } from "../lib/brief";
 import type { Analysis } from "../lib/schema";
 
 const sample: Analysis = {
@@ -35,5 +35,21 @@ describe("brief and checklist", () => {
   it("retains the baseline brief when schema slots are disabled", () => {
     expect(buildBrief(sample, "plain", false)).toContain("Unclear");
     expect(buildBrief(sample, "plain", false)).not.toContain("Page count:");
+  });
+
+  it("builds a client message with captured details, open questions and no invented values", () => {
+    const message = buildClientMessage(sample, ["What is your budget range?", "When do you need to launch?"]);
+    expect(message).toContain("Goal and audience: Reach local families");
+    expect(message).toContain("1. What is your budget range?");
+    expect(message).toContain("2. When do you need to launch?");
+    expect(message).not.toContain("An invented budget");
+    expect(message).not.toMatch(/—/); // no em dashes in client-facing copy
+  });
+
+  it("asks questions first when nothing is confirmed yet", () => {
+    const empty: Analysis = { projectType: "website", items: [{ id: "x", slot: "budget", label: "missing", text: "To be confirmed" }] };
+    const message = buildClientMessage(empty, ["What is your budget?"]);
+    expect(message).toContain("still gathering the specifics");
+    expect(message).toContain("1. What is your budget?");
   });
 });

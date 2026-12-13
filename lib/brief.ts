@@ -44,6 +44,39 @@ export function buildBrief(analysis: Analysis, format: CopyFormat = "plain", sch
   return [`PROJECT BRIEF · ${title}`, "", "PROJECT DETAILS", ...rows.map((row) => `${row.label}: ${row.value}`)].join("\n");
 }
 
+/**
+ * A friendly, ready-to-send message for the client: what we captured, and the
+ * open questions worth confirming before work starts. Plain language, no jargon.
+ */
+export function buildClientMessage(analysis: Analysis, questions: string[], schemaSlotsEnabled = true): string {
+  const confirmed = confirmedBySlot(analysis.items);
+  const captured = schemaSlotsEnabled
+    ? slotsFor(analysis.projectType)
+        .map((definition) => ({ label: definition.label, value: confirmed.get(definition.slot)?.text }))
+        .filter((row): row is { label: string; value: string } => Boolean(row.value))
+    : analysis.items
+        .filter((item) => item.label === "confirmed")
+        .map((item) => ({ label: item.slot, value: item.text }));
+
+  const asked = questions.slice(0, 7);
+  const lines: string[] = ["Hi there,", ""];
+
+  if (captured.length) {
+    lines.push("Thanks for sharing the details. Here is what I have captured so far:", "");
+    lines.push(...captured.map((row) => `- ${row.label}: ${row.value}`));
+  } else {
+    lines.push("Thanks for sharing the details. I am still gathering the specifics, so I have a few questions first.");
+  }
+
+  if (asked.length) {
+    lines.push("", "Before we start, I would love to confirm a few things:", "");
+    lines.push(...asked.map((question, index) => `${index + 1}. ${question}`));
+  }
+
+  lines.push("", "Once these are settled I can put together a full plan. Looking forward to it.");
+  return lines.join("\n");
+}
+
 export function buildChecklist(analysis: Analysis, format: CopyFormat = "plain", schemaSlotsEnabled = true): string {
   if (!schemaSlotsEnabled) {
     return analysis.items.map((item) => {

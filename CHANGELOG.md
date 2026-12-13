@@ -34,6 +34,14 @@ Round 3 · Improvement 1 — a reply and scope-change loop that works without AI
 - Added `scripts/reliability.ts` and `docs/reliability-log.md`: 100 timed runs of the rules-only pipeline (p50 1.5 ms, p95 3.7 ms) and a determinism check (same request, identical output three times over, 0 mismatches).
 - Added a React error boundary (`app/error.tsx`) with a recovery action and a reminder that request text is never stored.
 
+## 2026-12-13 · Usability
+
+- Added "Copy as message": a friendly, ready-to-send client message built from the confirmed details and the open questions (`buildClientMessage` in `lib/brief.ts`, unit tested, no invented values and no em dashes).
+- Added a device-local saved session: the request and its analysis persist in `localStorage` so a refresh picks up where you left off, with a "Clear" control in the top bar and a "Start fresh" link. Nothing is sent to a server; documented in `PRIVACY.md`.
+- Added export: download the brief as Markdown, and a print or PDF view with dedicated print styles that show only the brief and the questions.
+- Added a plain-language status banner after analysis that says how many details are set, how many need a client check, and what to do next.
+- All new surfaces pass the axe contrast checks; added an e2e test for the status banner and the clear round-trip.
+
 ## 2026-12-08
 
 - Corrected verifier source offset, downgrade, and duplicate question test expectations; all 42 Vitest cases pass.

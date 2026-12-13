@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowDown, ArrowRight, Check, CheckCheck, ChevronDown, CircleDashed, CircleHelp, ClipboardCheck, Copy, FileText, LoaderCircle, MessageCircle, Pencil, Plus, ShieldAlert, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowRight, Check, CheckCheck, ChevronDown, CircleDashed, CircleHelp, ClipboardCheck, Copy, Download, FileText, LoaderCircle, MessageCircle, Pencil, Plus, Printer, Send, ShieldAlert, Trash2, Sparkles } from "lucide-react";
 import type { Analysis, Item, ProposedChange } from "@/lib/schema";
-import { buildBrief, buildChecklist, type CopyFormat } from "@/lib/brief";
+import { buildBrief, buildChecklist, buildClientMessage, type CopyFormat } from "@/lib/brief";
 import { buildQuestions, type QuestionTone } from "@/lib/questions";
 import { flagEnabled } from "@/lib/flags";
 import { slotLabel } from "@/lib/slotRules";
@@ -29,6 +29,7 @@ const samples = [
 ];
 
 type Tab = "brief" | "checklist" | "questions";
+const SESSION_KEY = "briefready.session.v1";
 const groups = [
   { key: "confirmed", title: "Confirmed", icon: Check, mark: "✓", description: "Clearly stated in the request." },
   { key: "unclear", title: "Unclear", icon: CircleHelp, mark: "?", description: "Needs a little more definition." },
@@ -63,6 +64,8 @@ export default function HomePage() {
   const [announce, setAnnounce] = useState("");
   const [showHelp, setShowHelp] = useState(false);
   const [analyzedAt, setAnalyzedAt] = useState(0);
+  const [copiedMessage, setCopiedMessage] = useState(false);
+  const [restored, setRestored] = useState(false);
   const quoteMarkRef = useRef<HTMLElement>(null);
   const findingsHeadingRef = useRef<HTMLHeadingElement>(null);
 
@@ -74,6 +77,33 @@ export default function HomePage() {
   useEffect(() => {
     if (analyzedAt > 0) findingsHeadingRef.current?.focus();
   }, [analyzedAt]);
+
+  // Restore a saved session from this browser (device-local only, never a server).
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(SESSION_KEY);
+      if (!raw) return;
+      const saved = JSON.parse(raw) as { text?: string; analysis?: Analysis | null; mode?: "limited" | "ai" | "" };
+      if (typeof saved.text === "string") setText(saved.text);
+      if (saved.analysis) {
+        setAnalysis(saved.analysis);
+        setMode(saved.mode ?? "");
+        setRestored(true);
+      }
+    } catch {
+      // ignore unreadable or disabled storage
+    }
+  }, []);
+
+  // Keep the saved session in step with the work; clearing both removes it.
+  useEffect(() => {
+    try {
+      if (!text && !analysis) { localStorage.removeItem(SESSION_KEY); return; }
+      localStorage.setItem(SESSION_KEY, JSON.stringify({ text, analysis, mode }));
+    } catch {
+      // ignore storage failures (private mode, quota)
+    }
+  }, [text, analysis, mode]);
 
   // Global shortcuts: "?" opens the keyboard help, Escape closes it.
   useEffect(() => {
@@ -94,7 +124,9 @@ export default function HomePage() {
   const brief = useMemo(() => analysis ? buildBrief(analysis, copyFormat, schemaSlotsEnabled) : "", [analysis, copyFormat, schemaSlotsEnabled]);
   const checklist = useMemo(() => analysis ? buildChecklist(analysis, copyFormat, schemaSlotsEnabled) : "", [analysis, copyFormat, schemaSlotsEnabled]);
   const questions = useMemo(() => buildQuestions(analysis ?? { projectType: "other", items: [] }, questionTone, schemaSlotsEnabled), [analysis, questionTone, schemaSlotsEnabled]);
+  const clientMessage = useMemo(() => analysis ? buildClientMessage(analysis, questions, schemaSlotsEnabled) : "", [analysis, questions, schemaSlotsEnabled]);
   const activeText = tab === "brief" ? brief : tab === "checklist" ? checklist : questions.map((question, index) => `${index + 1}. ${question}`).join("\n");
+  const openCount = allItems.filter((item) => item.label === "unclear" || item.label === "missing").length;
 
   function loadSample(sample: string) {
     setText(sample);
@@ -266,6 +298,64 @@ export default function HomePage() {
     }
   }
 
+  async function copyClientMessage() {
+    if (!clientMessage) return;
+    try {
+      await navigator.clipboard.writeText(clientMessage);
+      setCopiedMessage(true);
+      window.setTimeout(() => setCopiedMessage(false), 1600);
+      setAnnounce("Client message copied to clipboard.");
+    } catch {
+      setError("Copying isn't available here. You can select and copy the text instead.");
+    }
+  }
+
+  function downloadBrief() {
+    if (!analysis) return;
+    const markdown = buildBrief(analysis, "markdown", schemaSlotsEnabled);
+    const blob = new Blob([markdown], { type: "text/markdown;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "project-brief.md";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    setAnnounce("Brief downloaded as a Markdown file.");
+  }
+
+  function printBrief() {
+    if (typeof window !== "undefined") window.print();
+  }
+
+  function clearSession() {
+    setText("");
+    setAnalysis(null);
+    setMode("");
+    setRestored(false);
+    setSelectedQuote(null);
+    setReplyText("");
+    setReplyError("");
+    setReplyMode("");
+    setReplyHadChanges(false);
+    setProposedChanges([]);
+    setAcceptedReplySources({});
+    setScopeText("");
+    setScopeFlags([]);
+    setScopeChecked(false);
+    setEditingItemId(null);
+    setError("");
+    try {
+      localStorage.removeItem(SESSION_KEY);
+    } catch {
+      // ignore
+    }
+    setAnnounce("Session cleared. Nothing is saved in this browser now.");
+  }
+
+  const hasSession = Boolean(text.trim() || analysis);
+
   return (
     <main className="app-shell">
       <div aria-live="polite" role="status" className="sr-only">{announce}</div>
@@ -275,7 +365,7 @@ export default function HomePage() {
           <span className="brand-mark"><span /><span /><span /></span>
           <span>brief<span className="brand-light">ready</span></span>
         </a>
-        <div className="topbar-right"><span className="topbar-caption">A clearer start to every project</span><button type="button" className="help-button" onClick={() => setShowHelp(true)} aria-haspopup="dialog">Keyboard shortcuts <kbd>?</kbd></button></div>
+        <div className="topbar-right"><span className="topbar-caption">A clearer start to every project</span>{hasSession && <button type="button" className="clear-button" onClick={clearSession}><Trash2 size={13} strokeWidth={1.8} /> Clear</button>}<button type="button" className="help-button" onClick={() => setShowHelp(true)} aria-haspopup="dialog">Keyboard shortcuts <kbd>?</kbd></button></div>
       </header>
 
       <section className="intro" id="main">
@@ -286,6 +376,16 @@ export default function HomePage() {
         </div>
       </section>
 
+      {analysis && <div className="status-banner" role="status">
+        <span className="status-dot" aria-hidden="true" />
+        <p>
+          <strong>{confirmedCount} {confirmedCount === 1 ? "detail is" : "details are"} set with exact wording.</strong>{" "}
+          {openCount > 0
+            ? `${openCount} ${openCount === 1 ? "point" : "points"} still ${openCount === 1 ? "needs" : "need"} a quick check with your client. Open the Questions tab to close the gaps, or copy a ready-to-send message below.`
+            : "Nothing is left open. The brief is ready to share."}
+        </p>
+      </div>}
+
       <section className="workspace" aria-label="BriefReady workspace">
         <section className="pane request-pane" aria-labelledby="request-title">
           <div className="pane-header"><div><span className="step-number">01</span><h2 id="request-title">The request</h2></div><span className="subtle-label">CLIENT INPUT</span></div>
@@ -293,6 +393,7 @@ export default function HomePage() {
           <label htmlFor="request-input" className="sr-only">Paste the client project request</label>
           <textarea id="request-input" value={text} maxLength={6000} onChange={(event) => { setText(event.target.value); setSelectedQuote(null); }} placeholder="Paste the project request here…" aria-describedby="request-count" />
           <div className="editor-footer"><span id="request-count">{text.length.toLocaleString()} <span>/ 6,000</span></span><span className="privacy-note"><span className="privacy-dot" /> Only used to create this brief</span></div>
+          {restored && <p className="restored-note" role="status">Picked up where you left off. This stays in your browser only. <button type="button" onClick={clearSession}>Start fresh</button></p>}
           {selectedQuote && <div className="source-highlight" aria-label="Matched phrase in the original request">
             {selectedQuote.start > 0 && <span aria-hidden="true">…</span>}{text.slice(Math.max(0, selectedQuote.start - 52), selectedQuote.start)}<mark ref={quoteMarkRef}>{text.slice(selectedQuote.start, selectedQuote.end)}</mark>{text.slice(selectedQuote.end, Math.min(text.length, selectedQuote.end + 52))}{selectedQuote.end < text.length && <span aria-hidden="true">…</span>}
           </div>}
@@ -389,11 +490,27 @@ export default function HomePage() {
             </> : <pre className="plain-output">{activeText || "Nothing to show yet."}</pre>}
           </div>
           <button type="button" className="copy-button" onClick={copyText} disabled={!analysis || !activeText}>{copied ? <Check size={14} /> : <Copy size={14} />}{copied ? "Copied to clipboard" : `Copy ${tab}`}</button>
+          <div className="export-actions">
+            <button type="button" onClick={copyClientMessage} disabled={!analysis}>{copiedMessage ? <Check size={13} /> : <Send size={13} />}{copiedMessage ? "Message copied" : "Copy as message"}</button>
+            <button type="button" onClick={downloadBrief} disabled={!analysis}><Download size={13} /> Download .md</button>
+            <button type="button" onClick={printBrief} disabled={!analysis}><Printer size={13} /> Print or PDF</button>
+          </div>
           <div className="deliverable-footnote"><span>✳</span> A first draft to build on together.</div>
         </section>
       </section>
 
       <footer className="site-footer"><span>BRIEFREADY <span className="footer-sep">·</span> MAKE ROOM FOR THE GOOD QUESTIONS</span><span>THOUGHTFUL WORK, FROM THE VERY FIRST WORD.</span></footer>
+
+      {analysis && <div className="print-sheet">
+        <h1>Project brief</h1>
+        <p className="print-type">{analysis.projectType.replaceAll("_", " ")}</p>
+        <pre>{brief}</pre>
+        {questions.length > 0 && <>
+          <h2>Questions to confirm</h2>
+          <ol>{questions.map((question, index) => <li key={index}>{question}</li>)}</ol>
+        </>}
+        <p className="print-foot">Prepared with BriefReady. Items shown as To be confirmed were not stated in the request.</p>
+      </div>}
     </main>
   );
 }

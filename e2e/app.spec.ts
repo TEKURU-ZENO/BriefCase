@@ -63,3 +63,17 @@ test("the keyboard shortcuts dialog opens and closes", async ({ page }) => {
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
 });
+
+test("shows a plain-language status banner and clears the session", async ({ page }) => {
+  await page.goto("/");
+  await page.fill("#request-input", SAMPLE);
+  await page.getByRole("button", { name: /Find the details/i }).click();
+  await expect(page.locator("[data-finding-card]").first()).toBeVisible();
+
+  await expect(page.locator(".status-banner")).toContainText(/set with exact wording/i);
+  await expect(page.getByRole("button", { name: /Copy as message/i })).toBeVisible();
+
+  await page.getByRole("button", { name: /^Clear$/ }).click();
+  await expect(page.locator("[data-finding-card]")).toHaveCount(0);
+  await expect(page.locator(".status-banner")).toHaveCount(0);
+});
