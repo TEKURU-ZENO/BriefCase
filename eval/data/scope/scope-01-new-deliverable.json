@@ -1,0 +1,32 @@
+{
+  "id": "scope-01-new-deliverable",
+  "brief": [
+    {
+      "slot": "deliverables",
+      "value": "five-page website"
+    },
+    {
+      "slot": "page_count",
+      "value": "Home, Menu, Our Story, Catering, Contact"
+    },
+    {
+      "slot": "deadline",
+      "value": "launch on June 15"
+    },
+    {
+      "slot": "budget",
+      "value": "$7,500 budget"
+    },
+    {
+      "slot": "forms_integrations",
+      "value": "Instagram links and a catering enquiry form"
+    }
+  ],
+  "message": "Could you also create a logo and a set of brand guidelines for us?",
+  "goldChanges": [
+    {
+      "kind": "new_deliverable",
+      "slot": "deliverables"
+    }
+  ]
+}

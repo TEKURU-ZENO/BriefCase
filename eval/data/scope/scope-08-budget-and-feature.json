@@ -1,0 +1,36 @@
+{
+  "id": "scope-08-budget-and-feature",
+  "brief": [
+    {
+      "slot": "deliverables",
+      "value": "five-page website"
+    },
+    {
+      "slot": "page_count",
+      "value": "Home, Menu, Our Story, Catering, Contact"
+    },
+    {
+      "slot": "deadline",
+      "value": "launch on June 15"
+    },
+    {
+      "slot": "budget",
+      "value": "$7,500 budget"
+    },
+    {
+      "slot": "forms_integrations",
+      "value": "Instagram links and a catering enquiry form"
+    }
+  ],
+  "message": "The budget is now $15,000, and we'd love to add a blog as well.",
+  "goldChanges": [
+    {
+      "kind": "changed_budget",
+      "slot": "budget"
+    },
+    {
+      "kind": "new_feature",
+      "slot": "scope_boundaries"
+    }
+  ]
+}

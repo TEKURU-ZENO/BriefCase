@@ -1,0 +1,32 @@
+{
+  "id": "scope-06-changed-budget",
+  "brief": [
+    {
+      "slot": "deliverables",
+      "value": "five-page website"
+    },
+    {
+      "slot": "page_count",
+      "value": "Home, Menu, Our Story, Catering, Contact"
+    },
+    {
+      "slot": "deadline",
+      "value": "launch on June 15"
+    },
+    {
+      "slot": "budget",
+      "value": "$7,500 budget"
+    },
+    {
+      "slot": "forms_integrations",
+      "value": "Instagram links and a catering enquiry form"
+    }
+  ],
+  "message": "Our available budget has increased to $12,000 now.",
+  "goldChanges": [
+    {
+      "kind": "changed_budget",
+      "slot": "budget"
+    }
+  ]
+}

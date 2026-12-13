@@ -43,12 +43,19 @@ export function verifyReplyProposals(reply: string, eligible: Item[], generated:
 
 /** Proposals are verified against the reply and are not applied here. */
 export async function proposeReplyChanges(text: string, items: Item[], reply: string, flags?: FlagSelection, signal?: AbortSignal): Promise<ReplyPipelineResult> {
-  if (!flagEnabled("REPLY_LOOP", flags) || !flagEnabled("VERIFY", flags) ||
-      (!process.env.OPENAI_API_KEY && !process.env.GOOGLE_GENERATIVE_AI_API_KEY)) {
+  if (!flagEnabled("REPLY_LOOP", flags) || !flagEnabled("VERIFY", flags)) {
     return { proposedChanges: [], mode: "limited" };
   }
 
   const eligible = items.filter((item) => item.label === "unclear" || item.label === "missing");
+
+  // No provider key: resolve the reply with the deterministic rules engine instead of AI.
+  if (!process.env.OPENAI_API_KEY && !process.env.GOOGLE_GENERATIVE_AI_API_KEY) {
+    if (!eligible.length) return { proposedChanges: [], mode: "limited" };
+    const { proposeReplyChangesFromRules } = await import("./replyRules");
+    return { proposedChanges: proposeReplyChangesFromRules(reply, eligible), mode: "limited" };
+  }
+
   if (!eligible.length) return { proposedChanges: [], mode: "ai" };
 
   const redactedRequest = redactWithOffsets(text);

@@ -1,0 +1,27 @@
+{
+  "id": "scope-11-agreed-integration-no-change",
+  "brief": [
+    {
+      "slot": "deliverables",
+      "value": "five-page website"
+    },
+    {
+      "slot": "page_count",
+      "value": "Home, Menu, Our Story, Catering, Contact"
+    },
+    {
+      "slot": "deadline",
+      "value": "launch on June 15"
+    },
+    {
+      "slot": "budget",
+      "value": "$7,500 budget"
+    },
+    {
+      "slot": "forms_integrations",
+      "value": "Instagram links and a catering enquiry form"
+    }
+  ],
+  "message": "A quick question about the Instagram links you mentioned, will they open in a new tab?",
+  "goldChanges": []
+}

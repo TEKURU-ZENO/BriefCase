@@ -1,0 +1,32 @@
+{
+  "id": "scope-02-new-integration",
+  "brief": [
+    {
+      "slot": "deliverables",
+      "value": "five-page website"
+    },
+    {
+      "slot": "page_count",
+      "value": "Home, Menu, Our Story, Catering, Contact"
+    },
+    {
+      "slot": "deadline",
+      "value": "launch on June 15"
+    },
+    {
+      "slot": "budget",
+      "value": "$7,500 budget"
+    },
+    {
+      "slot": "forms_integrations",
+      "value": "Instagram links and a catering enquiry form"
+    }
+  ],
+  "message": "Let's connect the signup form to Stripe so we can take payments.",
+  "goldChanges": [
+    {
+      "kind": "new_integration",
+      "slot": "forms_integrations"
+    }
+  ]
+}

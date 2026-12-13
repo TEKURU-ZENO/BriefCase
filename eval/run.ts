@@ -3,6 +3,7 @@ import path from "node:path";
 import { z } from "zod";
 import { analyzeRequest } from "../lib/pipeline";
 import { proposeReplyChanges } from "../lib/replyPipeline";
+import { checkScope } from "../lib/scopeCheck";
 import type { FlagSelection } from "../lib/flags";
 import type { Item } from "../lib/schema";
 
@@ -20,9 +21,16 @@ const replyCaseSchema = z.object({
   reply: z.string().min(1).max(6000),
   goldResolved: z.record(z.string()),
 }).strict();
+const scopeCaseSchema = z.object({
+  id: z.string().min(1),
+  brief: z.array(z.object({ slot: z.string().min(1), value: z.string().min(1) }).strict()),
+  message: z.string().min(1).max(6000),
+  goldChanges: z.array(z.object({ kind: z.string().min(1), slot: z.string().min(1) }).strict()),
+}).strict();
 
 type EvalCase = z.infer<typeof caseSchema>;
 type ReplyEvalCase = z.infer<typeof replyCaseSchema>;
+type ScopeEvalCase = z.infer<typeof scopeCaseSchema>;
 type CaseMetrics = {
   id: string;
   confirmed: number;
@@ -155,6 +163,35 @@ async function evaluateReplies(flags: FlagSelection): Promise<{ results: ReplyMe
   return { results, resolved, goldSlots, resolvedRate };
 }
 
+async function evaluateScope(): Promise<{ cases: number; precision: number; recall: number; truePositives: number; predicted: number; gold: number }> {
+  const scopeDir = path.join(process.cwd(), "eval", "data", "scope");
+  const files = (await readdir(scopeDir)).filter((file) => file.toLowerCase().endsWith(".json")).sort();
+  let truePositives = 0;
+  let predicted = 0;
+  let gold = 0;
+  const rows: Array<{ case: string; changes: string; flags: number; goldFlags: number; correct: number }> = [];
+  for (const file of files) {
+    const raw: unknown = JSON.parse(await readFile(path.join(scopeDir, file), "utf8"));
+    const parsed = scopeCaseSchema.safeParse(raw);
+    if (!parsed.success) throw new Error(file + ": " + parsed.error.issues.map((issue) => issue.path.join(".") + ": " + issue.message).join("; "));
+    const testCase: ScopeEvalCase = parsed.data;
+    const flags = checkScope(testCase.brief, testCase.message);
+    const predictedKeys = new Set(flags.map((flag) => `${flag.kind}:${normalized(flag.slot)}`));
+    const goldKeys = new Set(testCase.goldChanges.map((change) => `${change.kind}:${normalized(change.slot)}`));
+    const correct = [...predictedKeys].filter((key) => goldKeys.has(key)).length;
+    truePositives += correct;
+    predicted += predictedKeys.size;
+    gold += goldKeys.size;
+    rows.push({ case: testCase.id, changes: testCase.goldChanges.length ? "yes" : "none", flags: predictedKeys.size, goldFlags: goldKeys.size, correct });
+  }
+  const precision = ratio(truePositives, predicted);
+  const recall = ratio(truePositives, gold);
+  console.log("\nScope-change detection");
+  console.table(rows);
+  console.log(`Precision: ${formatPercent(precision)} (${truePositives}/${predicted}) · Recall: ${formatPercent(recall)} (${truePositives}/${gold})`);
+  return { cases: files.length, precision, recall, truePositives, predicted, gold };
+}
+
 async function main() {
   const flagsValue = option("flags");
   const split = option("split");
@@ -204,11 +241,12 @@ async function main() {
 
   printTable(rows, rates);
   const replyEvaluation = await evaluateReplies(flags);
+  const scopeEvaluation = await evaluateScope();
   const date = new Date().toISOString().slice(0, 10);
   const resultDir = path.join(process.cwd(), "eval", "results");
   await mkdir(resultDir, { recursive: true });
   const outputPath = path.join(resultDir, `${date}-${flags}-${split}.json`);
-  await writeFile(outputPath, JSON.stringify({ date, flags, split, cases: rows.length, totals, rates: { ...rates, resolvedRate: replyEvaluation.resolvedRate }, results: rows, replyEvaluation }, null, 2) + "\n", "utf8");
+  await writeFile(outputPath, JSON.stringify({ date, flags, split, cases: rows.length, totals, rates: { ...rates, resolvedRate: replyEvaluation.resolvedRate }, results: rows, replyEvaluation, scopeEvaluation }, null, 2) + "\n", "utf8");
   console.log(`Saved ${path.relative(process.cwd(), outputPath)}`);
 }
 

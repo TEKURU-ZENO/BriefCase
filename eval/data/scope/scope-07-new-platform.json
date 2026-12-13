@@ -1,0 +1,28 @@
+{
+  "id": "scope-07-new-platform",
+  "brief": [
+    {
+      "slot": "deliverables",
+      "value": "iOS app for our running club"
+    },
+    {
+      "slot": "platforms",
+      "value": "iOS"
+    },
+    {
+      "slot": "deadline",
+      "value": "launch this fall"
+    },
+    {
+      "slot": "login",
+      "value": "sign in with Apple"
+    }
+  ],
+  "message": "Could the app also run on Android and on Apple Watch?",
+  "goldChanges": [
+    {
+      "kind": "new_platform",
+      "slot": "platforms"
+    }
+  ]
+}

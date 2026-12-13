@@ -1,13 +1,24 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowDown, ArrowRight, Check, CheckCheck, ChevronDown, CircleDashed, CircleHelp, ClipboardCheck, Copy, FileText, LoaderCircle, MessageCircle, Pencil, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowRight, Check, CheckCheck, ChevronDown, CircleDashed, CircleHelp, ClipboardCheck, Copy, FileText, LoaderCircle, MessageCircle, Pencil, Plus, ShieldAlert, Sparkles } from "lucide-react";
 import type { Analysis, Item, ProposedChange } from "@/lib/schema";
 import { buildBrief, buildChecklist, type CopyFormat } from "@/lib/brief";
 import { buildQuestions, type QuestionTone } from "@/lib/questions";
 import { flagEnabled } from "@/lib/flags";
 import { slotLabel } from "@/lib/slotRules";
 import { verifyItems } from "@/lib/verify";
+import { checkScope, briefFromItems, type ScopeFlag } from "@/lib/scopeCheck";
+
+const scopeKindLabels: Record<ScopeFlag["kind"], string> = {
+  new_deliverable: "New deliverable",
+  new_page: "New page",
+  new_feature: "New feature",
+  new_integration: "New integration",
+  new_platform: "New platform",
+  changed_deadline: "Changed deadline",
+  changed_budget: "Changed budget",
+};
 
 const samples = [
   { name: "Quick website", text: "Build a modern website quickly" },
@@ -45,6 +56,9 @@ export default function HomePage() {
   const [replyHadChanges, setReplyHadChanges] = useState(false);
   const [proposedChanges, setProposedChanges] = useState<ProposedChange[]>([]);
   const [acceptedReplySources, setAcceptedReplySources] = useState<Record<string, string>>({});
+  const [scopeText, setScopeText] = useState("");
+  const [scopeFlags, setScopeFlags] = useState<ScopeFlag[]>([]);
+  const [scopeChecked, setScopeChecked] = useState(false);
   const [selectedQuote, setSelectedQuote] = useState<{ start: number; end: number } | null>(null);
   const quoteMarkRef = useRef<HTMLElement>(null);
 
@@ -71,8 +85,30 @@ export default function HomePage() {
     setReplyHadChanges(false);
     setProposedChanges([]);
     setAcceptedReplySources({});
+    setScopeText("");
+    setScopeFlags([]);
+    setScopeChecked(false);
     setSampleMenu(false);
     setError("");
+  }
+
+  function reviewScope() {
+    if (!analysis || !scopeText.trim()) return;
+    setScopeFlags(checkScope(briefFromItems(analysis.items), scopeText));
+    setScopeChecked(true);
+  }
+
+  function acceptScopeFlag(flag: ScopeFlag) {
+    const id = `scope-${flag.slot}-${Date.now()}`;
+    setAnalysis((current) => current ? {
+      ...current,
+      items: [...current.items, {
+        id, slot: flag.slot, label: "unclear", text: flag.quote, quote: flag.quote,
+        quoteSource: "reply", editedByUser: true, whyUnclear: `${scopeKindLabels[flag.kind]} raised in a later message. ${flag.note}`,
+      }],
+    } : current);
+    setAcceptedReplySources((current) => ({ ...current, [id]: scopeText }));
+    setScopeFlags((current) => current.filter((entry) => entry !== flag));
   }
 
   function updateItem(itemId: string, update: (item: Item) => Item) {
@@ -168,6 +204,9 @@ export default function HomePage() {
     setReplyError("");
     setProposedChanges([]);
     setAcceptedReplySources({});
+    setScopeText("");
+    setScopeFlags([]);
+    setScopeChecked(false);
     setReplyMode("");
     setReplyHadChanges(false);
     setLoading(true);
@@ -241,7 +280,7 @@ export default function HomePage() {
           {!analysis && !loading && <div className="empty-state"><div className="empty-icon"><FileText size={23} strokeWidth={1.4} /></div><h3>A little clarity, at a glance.</h3><p>Project details will find their place here, ready for a closer look.</p><div className="empty-rule" /><span>WAITING FOR YOUR REQUEST</span></div>}
           {loading && <div className="loading-state"><LoaderCircle size={24} className="spin" /><span>Reading between the lines</span><span className="loading-small">Pulling out the details that matter.</span></div>}
           {analysis && <>
-            {mode === "limited" && <div className="limited-banner" role="status"><Sparkles size={13} /> Limited mode · keyless rules analysis</div>}
+            {mode === "limited" && <div className="limited-banner" role="status"><Sparkles size={13} /> Rules engine · no AI · nothing stored</div>}
             <div className="finding-summary"><span>{confirmedCount} details with exact wording</span><span className="summary-divider" /><span>{allItems.length - confirmedCount} to explore</span></div>
             <div className="groups">
               {groups.map((group) => {
@@ -304,6 +343,16 @@ export default function HomePage() {
                 projectType={analysis.projectType}
                 onAccept={acceptReplyChange}
                 onReject={(change) => setProposedChanges((current) => current.filter((proposal) => proposal.itemId !== change.itemId))}
+              />}
+              {replyLoopEnabled && <ScopeCheckPanel
+                scopeText={scopeText}
+                onScopeTextChange={(value) => { setScopeText(value); setScopeChecked(false); setScopeFlags([]); }}
+                onCheck={reviewScope}
+                checked={scopeChecked}
+                flags={scopeFlags}
+                projectType={analysis.projectType}
+                onAccept={acceptScopeFlag}
+                onDismiss={(flag) => setScopeFlags((current) => current.filter((entry) => entry !== flag))}
               />}
             </> : <pre className="plain-output">{activeText || "Nothing to show yet."}</pre>}
           </div>
@@ -378,7 +427,6 @@ function ReplyLoopPanel({ replyText, onReplyTextChange, onSubmit, loading, error
     <textarea id="client-reply" value={replyText} onChange={(event) => onReplyTextChange(event.target.value)} placeholder="Add the client's answer to your questions…" maxLength={6000} />
     {error && <p className="error-message" role="alert">{error}</p>}
     <button className="review-reply-button" type="button" disabled={loading || !replyText.trim()} onClick={onSubmit}>{loading ? <><LoaderCircle size={13} className="spin" /> Reviewing reply</> : "Suggest updates"}<ArrowRight size={13} /></button>
-    {mode === "limited" && <p className="reply-limited-note" role="status">Reply suggestions need AI and quote verification enabled.</p>}
     {changes.length > 0 && <div className="proposal-list" aria-label="Suggested changes">
       <div className="proposal-intro">Review each suggested change. Nothing updates until you accept it.</div>
       {changes.map((change, index) => {
@@ -393,6 +441,35 @@ function ReplyLoopPanel({ replyText, onReplyTextChange, onSubmit, loading, error
         </article>;
       })}
     </div>}
-    {mode === "ai" && !replyHadChanges && changes.length === 0 && <p className="reply-limited-note" role="status">No verified changes to review yet.</p>}
+    {mode && !replyHadChanges && changes.length === 0 && <p className="reply-limited-note" role="status">No grounded updates found in that reply. Nothing was changed.</p>}
+  </section>;
+}
+
+function ScopeCheckPanel({ scopeText, onScopeTextChange, onCheck, checked, flags, projectType, onAccept, onDismiss }: {
+  scopeText: string;
+  onScopeTextChange: (value: string) => void;
+  onCheck: () => void;
+  checked: boolean;
+  flags: ScopeFlag[];
+  projectType: Analysis["projectType"];
+  onAccept: (flag: ScopeFlag) => void;
+  onDismiss: (flag: ScopeFlag) => void;
+}) {
+  return <section className="reply-panel scope-panel" aria-labelledby="scope-panel-title">
+    <div className="reply-panel-heading"><span className="eyebrow-line" /><h3 id="scope-panel-title">Check a new message</h3></div>
+    <p className="reply-limited-note">Paste a later client message to compare it against the agreed brief. Nothing changes until you accept it.</p>
+    <label className="sr-only" htmlFor="scope-message">Paste a later client message</label>
+    <textarea id="scope-message" value={scopeText} onChange={(event) => onScopeTextChange(event.target.value)} placeholder="Paste a message the client sent after you agreed the brief…" maxLength={6000} />
+    <button className="review-reply-button" type="button" disabled={!scopeText.trim()} onClick={onCheck}>Check for scope changes <ArrowRight size={13} /></button>
+    {flags.length > 0 && <div className="proposal-list" aria-label="Possible scope changes">
+      <div className="proposal-intro" role="status">{flags.length} possible scope {flags.length === 1 ? "change" : "changes"} found. Review each one.</div>
+      {flags.map((flag, index) => <article className="proposal-card scope-flag" key={`${flag.kind}-${index}`}>
+        <div className="scope-flag-kind"><ShieldAlert size={12} /> {scopeKindLabels[flag.kind]}<span>{slotLabel(projectType, flag.slot)}</span></div>
+        <blockquote>“{flag.quote}”</blockquote>
+        <p className="scope-brief-line">{flag.note}{flag.briefValue ? ` Current brief: ${flag.briefValue}.` : ""}</p>
+        <div className="proposal-actions"><button type="button" className="proposal-reject" onClick={() => onDismiss(flag)}>Dismiss</button><button type="button" className="proposal-accept" onClick={() => onAccept(flag)}><Plus size={13} /> Add to brief</button></div>
+      </article>)}
+    </div>}
+    {checked && flags.length === 0 && <p className="reply-limited-note" role="status">No scope changes found. This message fits the agreed brief.</p>}
   </section>;
 }

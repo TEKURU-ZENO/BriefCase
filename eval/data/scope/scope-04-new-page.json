@@ -1,0 +1,32 @@
+{
+  "id": "scope-04-new-page",
+  "brief": [
+    {
+      "slot": "deliverables",
+      "value": "five-page website"
+    },
+    {
+      "slot": "page_count",
+      "value": "Home, Menu, Our Story, Catering, Contact"
+    },
+    {
+      "slot": "deadline",
+      "value": "launch on June 15"
+    },
+    {
+      "slot": "budget",
+      "value": "$7,500 budget"
+    },
+    {
+      "slot": "forms_integrations",
+      "value": "Instagram links and a catering enquiry form"
+    }
+  ],
+  "message": "Please add a careers page and a pricing page to the site.",
+  "goldChanges": [
+    {
+      "kind": "new_page",
+      "slot": "page_count"
+    }
+  ]
+}
