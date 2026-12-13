@@ -17,6 +17,14 @@ Round 3 · Improvement 1 — a reply and scope-change loop that works without AI
 - Grew the corpus from 25 to 50 cases (15 dev + 10 holdout synthetic, disclosed in eval/SOURCES.md); a validation pass checked every synthetic label against the rules engine.
 - False Missing on the original 10 real holdout cases: 13.01% → 8.70% (target ≤10%, met). Missing recall 89.01% → 87.91% (target ≥90%, reported honestly). Tuned on dev only; held-back cases untouched.
 
+## 2026-12-13 · Improvement 3 — keyboard-first accessibility
+
+- Added full keyboard navigation of the findings list: arrow keys move between cards, `Enter` views a source quote, `E` edits, `Esc` cancels. Each card is focusable with a descriptive `aria-label` and a visible focus ring.
+- Added a keyboard shortcuts dialog (`role="dialog"`), reachable from the top bar and the `?` key; it moves focus to its close button, closes on `Esc` or backdrop, and restores focus.
+- Added a polite `aria-live` region that announces the outcome of analyse, reply and scope actions, and moved focus to the findings heading after analysis so keyboard and screen-reader users land on the new content.
+- Verified the layout at 375 px: no horizontal overflow, all controls within the viewport.
+- Documented the keyboard model and an honest check log in `ACCESSIBILITY.md`; a manual screen-reader pass, an axe scan (scheduled with the Playwright setup), and formal usability sessions remain open and are marked as not done.
+
 ## 2026-12-08
 
 - Corrected verifier source offset, downgrade, and duplicate question test expectations; all 42 Vitest cases pass.

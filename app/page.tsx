@@ -60,11 +60,32 @@ export default function HomePage() {
   const [scopeFlags, setScopeFlags] = useState<ScopeFlag[]>([]);
   const [scopeChecked, setScopeChecked] = useState(false);
   const [selectedQuote, setSelectedQuote] = useState<{ start: number; end: number } | null>(null);
+  const [announce, setAnnounce] = useState("");
+  const [showHelp, setShowHelp] = useState(false);
+  const [analyzedAt, setAnalyzedAt] = useState(0);
   const quoteMarkRef = useRef<HTMLElement>(null);
+  const findingsHeadingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     quoteMarkRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }, [selectedQuote]);
+
+  // After a fresh analysis, move focus to the results so keyboard and screen-reader users land there.
+  useEffect(() => {
+    if (analyzedAt > 0) findingsHeadingRef.current?.focus();
+  }, [analyzedAt]);
+
+  // Global shortcuts: "?" opens the keyboard help, Escape closes it.
+  useEffect(() => {
+    function onKey(event: KeyboardEvent) {
+      const target = event.target as HTMLElement | null;
+      const typing = target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT" || target.isContentEditable);
+      if (event.key === "?" && !typing) { event.preventDefault(); setShowHelp((open) => !open); }
+      if (event.key === "Escape") setShowHelp(false);
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   const confirmedCount = analysis?.items.filter((item) => item.label === "confirmed").length ?? 0;
   const allItems = analysis?.items ?? [];
@@ -94,8 +115,10 @@ export default function HomePage() {
 
   function reviewScope() {
     if (!analysis || !scopeText.trim()) return;
-    setScopeFlags(checkScope(briefFromItems(analysis.items), scopeText));
+    const flags = checkScope(briefFromItems(analysis.items), scopeText);
+    setScopeFlags(flags);
     setScopeChecked(true);
+    setAnnounce(flags.length ? `${flags.length} possible scope ${flags.length === 1 ? "change" : "changes"} found.` : "No scope changes found. This message fits the agreed brief.");
   }
 
   function acceptScopeFlag(flag: ScopeFlag) {
@@ -162,9 +185,11 @@ export default function HomePage() {
       });
       const data = await response.json() as { proposedChanges?: ProposedChange[]; error?: string };
       if (!response.ok) throw new Error(data.error || "We couldn't review that reply. Please try again.");
-      setProposedChanges(data.proposedChanges ?? []);
-      setReplyHadChanges(Boolean(data.proposedChanges?.length));
+      const changes = data.proposedChanges ?? [];
+      setProposedChanges(changes);
+      setReplyHadChanges(Boolean(changes.length));
       setReplyMode(response.headers.get("x-reply-mode") === "limited" ? "limited" : "ai");
+      setAnnounce(changes.length ? `${changes.length} reply ${changes.length === 1 ? "update" : "updates"} suggested. Review each before it applies.` : "No grounded updates found in that reply.");
     } catch (caught) {
       setReplyError(caught instanceof Error ? caught.message : "Something went wrong. Please try again.");
     } finally {
@@ -195,6 +220,7 @@ export default function HomePage() {
     });
     if (change.itemId) setAcceptedReplySources((current) => ({ ...current, [change.itemId as string]: replyText }));
     setProposedChanges((current) => current.filter((proposal) => proposal.itemId !== change.itemId));
+    setAnnounce(`Change accepted. ${slotLabel(analysis?.projectType ?? "other", change.slot)} updated in the brief.`);
   }
 
   async function handleAnalyze() {
@@ -216,8 +242,12 @@ export default function HomePage() {
       });
       const data: Analysis | { error?: string } = await response.json();
       if (!response.ok) throw new Error("error" in data && data.error ? data.error : "We couldn't read that request. Please try again.");
-      setAnalysis(data as Analysis);
+      const result = data as Analysis;
+      setAnalysis(result);
       setMode(response.headers.get("x-analysis-mode") === "limited" ? "limited" : "ai");
+      const confirmed = result.items.filter((item) => item.label === "confirmed").length;
+      setAnnounce(`Analysis ready. ${confirmed} confirmed ${confirmed === 1 ? "detail" : "details"}, ${result.items.length - confirmed} to explore.`);
+      setAnalyzedAt((count) => count + 1);
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "Something went wrong. Please try again.");
     } finally {
@@ -238,12 +268,14 @@ export default function HomePage() {
 
   return (
     <main className="app-shell">
+      <div aria-live="polite" role="status" className="sr-only">{announce}</div>
+      {showHelp && <KeyboardHelp onClose={() => setShowHelp(false)} />}
       <header className="topbar">
         <a href="#main" className="brand" aria-label="BriefReady home">
           <span className="brand-mark"><span /><span /><span /></span>
           <span>brief<span className="brand-light">ready</span></span>
         </a>
-        <div className="topbar-right"><span className="topbar-caption">A clearer start to every project</span><span className="edition-mark">STUDIO EDITION&nbsp; / &nbsp;01</span></div>
+        <div className="topbar-right"><span className="topbar-caption">A clearer start to every project</span><button type="button" className="help-button" onClick={() => setShowHelp(true)} aria-haspopup="dialog">Keyboard shortcuts <kbd>?</kbd></button></div>
       </header>
 
       <section className="intro" id="main">
@@ -276,7 +308,7 @@ export default function HomePage() {
         </section>
 
         <section className="pane findings-pane" aria-labelledby="findings-title">
-          <div className="pane-header"><div><span className="step-number">02</span><h2 id="findings-title">The details</h2></div>{analysis && <span className="type-pill">{analysis.projectType.replaceAll("_", " ")}</span>}</div>
+          <div className="pane-header"><div><span className="step-number">02</span><h2 id="findings-title" ref={findingsHeadingRef} tabIndex={-1}>The details</h2></div>{analysis && <span className="type-pill">{analysis.projectType.replaceAll("_", " ")}</span>}</div>
           {!analysis && !loading && <div className="empty-state"><div className="empty-icon"><FileText size={23} strokeWidth={1.4} /></div><h3>A little clarity, at a glance.</h3><p>Project details will find their place here, ready for a closer look.</p><div className="empty-rule" /><span>WAITING FOR YOUR REQUEST</span></div>}
           {loading && <div className="loading-state"><LoaderCircle size={24} className="spin" /><span>Reading between the lines</span><span className="loading-small">Pulling out the details that matter.</span></div>}
           {analysis && <>
@@ -380,7 +412,26 @@ function FindingCard({ item, slotTitle, canConfirm, canEdit, editing, onToggleEd
   onSelect: () => void;
 }) {
   const canLocate = Boolean(item.quoteMatch);
-  return <article className={`finding-card ${item.label}${item.editedByUser ? " edited" : ""}`}>
+  function handleKey(event: React.KeyboardEvent<HTMLElement>) {
+    if (event.target !== event.currentTarget) return;
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-finding-card]"));
+      const index = cards.indexOf(event.currentTarget);
+      cards[index + (event.key === "ArrowDown" ? 1 : -1)]?.focus();
+    } else if (event.key === "Enter" && canLocate) {
+      event.preventDefault();
+      onSelect();
+    } else if ((event.key === "e" || event.key === "E") && canEdit && !editing) {
+      event.preventDefault();
+      onToggleEdit();
+    } else if (event.key === "Escape" && editing) {
+      event.preventDefault();
+      onToggleEdit();
+    }
+  }
+  return <article className={`finding-card ${item.label}${item.editedByUser ? " edited" : ""}`} tabIndex={0} data-finding-card onKeyDown={handleKey}
+    aria-label={`${slotTitle}, ${item.label === "not_checked" ? "not checked" : item.label}. ${item.label === "missing" ? "To be confirmed" : item.text}`}>
     <div className="finding-card-title"><span className={`item-badge ${item.label}`}>{item.label === "confirmed" ? "✓  Confirmed" : item.label === "unclear" ? "?  Unclear" : item.label === "missing" ? "—  Missing" : "○  Not checked in limited mode"}</span><span className="item-slot">{slotTitle}</span>{item.editedByUser && <span className="edited-note">Edited by you</span>}
       {canLocate && <button type="button" className="source-link" onClick={onSelect}>View source</button>}
       {canEdit && <button type="button" className="edit-toggle" onClick={onToggleEdit} aria-label={`${editing ? "Finish editing" : "Edit"} ${slotTitle}`}>{editing ? <Check size={13} /> : <Pencil size={12} />}{editing ? "Done" : "Edit"}</button>}
@@ -472,4 +523,24 @@ function ScopeCheckPanel({ scopeText, onScopeTextChange, onCheck, checked, flags
     </div>}
     {checked && flags.length === 0 && <p className="reply-limited-note" role="status">No scope changes found. This message fits the agreed brief.</p>}
   </section>;
+}
+
+function KeyboardHelp({ onClose }: { onClose: () => void }) {
+  const closeRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => { closeRef.current?.focus(); }, []);
+  const shortcuts = [
+    { keys: "? ", label: "Open or close this help" },
+    { keys: "Tab", label: "Move through controls in order" },
+    { keys: "↑ ↓", label: "Move between detail cards (when one is focused)" },
+    { keys: "Enter", label: "View the source phrase for the focused detail" },
+    { keys: "E", label: "Edit the focused detail" },
+    { keys: "Esc", label: "Cancel an edit, or close this help" },
+  ];
+  return <div className="help-overlay" role="presentation" onClick={onClose}>
+    <div className="help-dialog" role="dialog" aria-modal="true" aria-labelledby="help-title" onClick={(event) => event.stopPropagation()}>
+      <h2 id="help-title">Keyboard shortcuts</h2>
+      <dl>{shortcuts.map((row) => <div className="help-row" key={row.label}><dt><kbd>{row.keys}</kbd></dt><dd>{row.label}</dd></div>)}</dl>
+      <button type="button" ref={closeRef} className="help-close" onClick={onClose}>Close</button>
+    </div>
+  </div>;
 }

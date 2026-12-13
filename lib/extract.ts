@@ -11,13 +11,13 @@ const units = "days?|weeks?|months?|hours?";
 
 const extractors: Extractor[] = [
   { slot: "deliverables", pattern: /\b(?:landing\s+page|website|web\s+app|site|app|logo|branding|dashboard|store|e-?commerce|portfolio|calculator)\b/gi },
-  { slot: "budget", pattern: /(?:₹|\$|£|€|\b(?:rs\.?|inr|usd)\b)\s?\d[\d,]*(?:\.\d+)?(?:\s?(?:k|lakh(?:s)?))?/gi },
+  { slot: "budget", pattern: /(?:₹|\$|£|€|\b(?:rs\.?|inr|usd)\b)\s?\d(?:[\d,]*\d)?(?:\.\d+)?(?:\s?(?:k|lakh(?:s)?))?/gi },
   { slot: "budget", pattern: new RegExp(`\\b${amount}\\b|\\bbudget\\s+(?:is|of)\\s+(?:(?:around|approximately|about)\\s+)?(${numericAmount})`, "gi"), label: "unclear", whyUnclear: "Currency not stated" },
   // Explicit dates, weekdays, word-number and bounded durations ("within seven days", "four to six weeks", "by tomorrow morning").
   { slot: "deadline", pattern: new RegExp(
     `\\b(?:${months})\\s+\\d{1,2}(?:st|nd|rd|th)?(?:,?\\s+\\d{4})?` +
     `|\\b\\d{1,2}[/-]\\d{1,2}(?:[/-]\\d{2,4})?|\\b\\d{4}-\\d{2}-\\d{2}` +
-    `|\\bby\\s+(?:${months}\\s+\\d{1,2}(?:st|nd|rd|th)?|\\d{1,2}[/-]\\d{1,2}(?:[/-]\\d{2,4})?|\\d{4}-\\d{2}-\\d{2}|(?:${weekdays})|tomorrow(?:\\s+morning)?|tonight|today|end\\s+of\\s+(?:day|week|month)|next\\s+(?:week|month))` +
+    `|\\bby\\s+(?:(?:${months})\\s+\\d{1,2}(?:st|nd|rd|th)?|\\d{1,2}[/-]\\d{1,2}(?:[/-]\\d{2,4})?|\\d{4}-\\d{2}-\\d{2}|(?:${weekdays})|tomorrow(?:\\s+morning)?|tonight|today|end\\s+of\\s+(?:day|week|month)|next\\s+(?:week|month))` +
     `|\\b(?:in|within|under|less\\s+than|about|around|over\\s+the\\s+next)\\s+(?:${wordNum}|\\d+)\\s+(?:${units})` +
     `|\\b(?:${wordNum}|\\d+)\\s+to\\s+(?:${wordNum}|\\d+)\\s+(?:${units})` +
     `|\\b(?:${wordNum}|\\d+)\\s+(?:${units})\\b` +
