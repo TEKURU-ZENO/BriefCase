@@ -13,6 +13,12 @@ import { extractItems } from "./extract";
 export type AnalysisMode = "ai" | "limited";
 export type PipelineResult = { analysis: Analysis; mode: AnalysisMode };
 
+/** Keeps the first item per id so a term proposed by both the rule pass and the slot pass appears once. */
+function dedupeById(items: Item[]): Item[] {
+  const seen = new Set<string>();
+  return items.filter((item) => (seen.has(item.id) ? false : (seen.add(item.id), true)));
+}
+
 function vagueItems(text: string): Item[] {
   return findVagueTerms(text).map((match, index) => ({
     id: `vague-${match.group}-${match.start}-${index}`,
@@ -26,7 +32,7 @@ function vagueItems(text: string): Item[] {
 }
 
 function addSlotRules(analysis: Analysis, text: string, flags?: FlagSelection, redacted?: RedactedText): Analysis {
-  const items = [...analysis.items, ...vagueItems(text)];
+  const items = dedupeById([...analysis.items, ...vagueItems(text)]);
   const verified = flagEnabled("VERIFY", flags)
     ? { ...analysis, items: redacted ? verifyRedactedItems(text, redacted, items) : verifyItems(text, items) }
     : { ...analysis, items: items.map(({ quoteMatch: _match, downgraded: _downgraded, ...item }) => item) };
