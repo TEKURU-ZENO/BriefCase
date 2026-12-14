@@ -28,6 +28,15 @@ const detectors: Array<{ slot: string; pattern: RegExp }> = [
   },
 ];
 
+/** Each detected slot carries a plain reason and a question so the reader is never left with a bare flag. */
+const detectorMeta: Record<string, { text: string; whyUnclear: string; question: string }> = {
+  budget: { text: "A budget is mentioned, but the amount or currency is not clear.", whyUnclear: "Amount or currency not stated.", question: "What is the budget, and in which currency?" },
+  deadline: { text: "A timeframe is mentioned, but the exact date is not set.", whyUnclear: "Target date not stated.", question: "What exact date should we plan around?" },
+  page_count: { text: "Pages are named, but the total count is not stated.", whyUnclear: "Pages named but the total is not stated.", question: "How many pages should the site have in total?" },
+  forms_integrations: { text: "A form or integration is implied, but the details are not confirmed.", whyUnclear: "Integration details not confirmed.", question: "Which forms or integrations are in scope?" },
+  platforms: { text: "A platform is mentioned, but the full set is not confirmed.", whyUnclear: "Supported platforms not confirmed.", question: "Which platforms must be supported?" },
+};
+
 /** Deterministic hints only. These findings remain unclear until a person confirms them. */
 export function detectRuleItems(requestText: string): Item[] {
   return detectors.flatMap(({ slot, pattern }) => {
@@ -37,12 +46,15 @@ export function detectRuleItems(requestText: string): Item[] {
     const match = budgetAmount ?? pattern.exec(requestText);
     if (!match || match.index === undefined) return [];
     const quote = match[0];
+    const meta = detectorMeta[slot] ?? { text: "Detected by rules, please confirm.", whyUnclear: "Found by the rules engine and not yet confirmed.", question: "Could you confirm this detail?" };
     return [{
       id: `rule-${slot}-${match.index}`,
       slot,
       label: "unclear" as const,
-      text: "Detected by rules, please confirm",
+      text: meta.text,
       quote,
+      whyUnclear: meta.whyUnclear,
+      question: meta.question,
     }];
   });
 }

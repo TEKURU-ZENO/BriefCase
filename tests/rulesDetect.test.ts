@@ -11,10 +11,21 @@ describe("limited-mode slot detectors", () => {
     expect(budget).toMatchObject({
       slot: "budget",
       label: "unclear",
-      text: "Detected by rules, please confirm",
       quote: "40k",
       quoteMatch: { start: 17, end: 20, kind: "exact" },
     });
+    // Every rule-detected item carries a plain reason and a question, never a bare flag.
+    expect(budget.whyUnclear).toBeTruthy();
+    expect(budget.question).toBeTruthy();
+    expect(budget.text).not.toBe("Detected by rules, please confirm");
+  });
+
+  it("gives every rule-detected item a reason and a question", () => {
+    const request = "Budget 40k, menu page, in 3 weeks, iOS and Android, contact form";
+    for (const item of verifyItems(request, detectRuleItems(request))) {
+      expect(item.whyUnclear, `${item.slot} has no reason`).toBeTruthy();
+      expect(item.question, `${item.slot} has no question`).toBeTruthy();
+    }
   });
 
   it("detects a named page and order form as separate unclear slots", () => {

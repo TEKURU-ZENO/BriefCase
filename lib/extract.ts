@@ -1,6 +1,6 @@
 import type { Item } from "./schema";
 
-type Extractor = { slot: string; pattern: RegExp; label?: "confirmed" | "unclear"; whyUnclear?: string };
+type Extractor = { slot: string; pattern: RegExp; label?: "confirmed" | "unclear"; whyUnclear?: string; question?: string };
 
 const months = "jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?";
 const weekdays = "mon(?:day)?|tue(?:sday)?|wed(?:nesday)?|thu(?:rsday)?|fri(?:day)?|sat(?:urday)?|sun(?:day)?";
@@ -12,7 +12,7 @@ const units = "days?|weeks?|months?|hours?";
 const extractors: Extractor[] = [
   { slot: "deliverables", pattern: /\b(?:landing\s+page|website|web\s+app|site|app|logo|branding|dashboard|store|e-?commerce|portfolio|calculator)\b/gi },
   { slot: "budget", pattern: /(?:₹|\$|£|€|\b(?:rs\.?|inr|usd)\b)\s?\d(?:[\d,]*\d)?(?:\.\d+)?(?:\s?(?:k|lakh(?:s)?))?/gi },
-  { slot: "budget", pattern: new RegExp(`\\b${amount}\\b|\\bbudget\\s+(?:is|of)\\s+(?:(?:around|approximately|about)\\s+)?(${numericAmount})`, "gi"), label: "unclear", whyUnclear: "Currency not stated" },
+  { slot: "budget", pattern: new RegExp(`\\b${amount}\\b|\\bbudget\\s+(?:is|of)\\s+(?:(?:around|approximately|about)\\s+)?(${numericAmount})`, "gi"), label: "unclear", whyUnclear: "Currency not stated", question: "What is the budget, and in which currency?" },
   // Explicit dates, weekdays, word-number and bounded durations ("within seven days", "four to six weeks", "by tomorrow morning").
   { slot: "deadline", pattern: new RegExp(
     `\\b(?:${months})\\s+\\d{1,2}(?:st|nd|rd|th)?(?:,?\\s+\\d{4})?` +
@@ -56,6 +56,7 @@ export function extractItems(requestText: string): Item[] {
         text: quote,
         quote,
         ...(label === "unclear" && extractor.whyUnclear ? { whyUnclear: extractor.whyUnclear } : {}),
+        ...(label === "unclear" && extractor.question ? { question: extractor.question } : {}),
       });
     }
   }

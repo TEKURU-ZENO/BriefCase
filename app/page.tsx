@@ -415,10 +415,21 @@ export default function HomePage() {
           {analysis && <>
             {mode === "limited" && <div className="limited-banner" role="status"><Sparkles size={13} /> Rules engine · no AI · nothing stored</div>}
             <div className="finding-summary"><span>{confirmedCount} details with exact wording</span><span className="summary-divider" /><span>{allItems.length - confirmedCount} to explore</span></div>
+            <div className="section-chips" role="group" aria-label="Jump to a section">
+              {groups.map((group) => {
+                const count = allItems.filter((item) => item.label === group.key).length;
+                if (!count) return null;
+                return <button key={group.key} type="button" className={`section-chip ${group.key}`}
+                  onClick={() => document.getElementById(`group-${group.key}`)?.scrollIntoView({ behavior: "smooth", block: "start" })}
+                  aria-label={`Jump to ${group.title}, ${count} ${count === 1 ? "item" : "items"}`}>
+                  {group.title} <span>{String(count).padStart(2, "0")}</span>
+                </button>;
+              })}
+            </div>
             <div className="groups">
               {groups.map((group) => {
                 const entries = allItems.filter((item) => item.label === group.key);
-                return <div className="finding-group" key={group.key}>
+                return <div className="finding-group" id={`group-${group.key}`} key={group.key}>
                   <div className="group-heading"><div className={`group-icon ${group.key}`}><group.icon size={13} strokeWidth={1.8} /></div><h3>{group.title}</h3><span className="group-count">{String(entries.length).padStart(2, "0")}</span><span className="group-description">{group.description}</span></div>
                   {entries.length === 0 ? <p className="no-items">Nothing to flag here yet.</p> : entries.map((item) => <FindingCard
                     key={item.id}
